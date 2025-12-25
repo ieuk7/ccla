@@ -20,12 +20,18 @@ export default function Home() {
       imageUrl: 'https://i.imgur.com/8M732gg.png',
       imageHint: 'raspadinha',
     };
+    const bottomLogo = {
+      id: 'bottom-logo',
+      description: 'Logotipo da Coca-Cola no rodapé',
+      imageUrl: 'https://i.imgur.com/MMdmZxi.png',
+      imageHint: 'logo',
+    };
   
   return (
-    <div className="flex flex-col items-center bg-background text-foreground min-h-screen">
+    <div className="flex flex-col items-center bg-red-600 text-foreground min-h-screen">
       <header className="w-full max-w-md mx-auto py-4 space-y-4">
         {cocaColaLogo && (
-          <div className="relative h-20 w-full">
+          <div className="relative h-20 w-full px-4">
             <Image
               src={cocaColaLogo.imageUrl}
               alt={cocaColaLogo.description}
@@ -59,8 +65,8 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="space-y-1">
-          <Card className="bg-green-700 border-none rounded-none">
+        <div className="space-y-1 px-4">
+          <Card className="bg-green-700 border-none rounded-md">
             <CardContent className="p-1 flex items-center justify-center gap-2">
               <span className="h-3 w-3 bg-green-400 rounded-full animate-pulse"></span>
               <p className="text-white font-bold text-sm">
@@ -68,7 +74,7 @@ export default function Home() {
               </p>
             </CardContent>
           </Card>
-          <Card className="bg-green-700 border-none rounded-none">
+          <Card className="bg-green-700 border-none rounded-md">
             <CardContent className="p-1 flex items-center justify-center gap-2">
               <span className="h-3 w-3 bg-green-400 rounded-full"></span>
               <p className="text-white font-bold text-sm">
@@ -79,38 +85,65 @@ export default function Home() {
         </div>
       </header>
       
-      {scratchCardImage && (
-          <div className="w-full my-4">
-               <Image
-                  src={scratchCardImage.imageUrl}
-                  alt={scratchCardImage.description}
-                  width={350}
-                  height={351}
-                  layout="responsive"
-                  className="w-full"
-                  data-ai-hint={scratchCardImage.imageHint}
-              />
-          </div>
-      )}
-
-      <main className="flex-grow flex flex-col items-center w-full max-w-md mx-auto px-4">
-        <Card className="w-full bg-white text-gray-800 p-6 rounded-lg shadow-md">
-          <CardContent className="flex flex-col items-center justify-center text-center space-y-4 p-0">
-            <h2 className="text-3xl font-bold text-green-800">Raspou, Achou Ganhou!</h2>
-            <p className="text-gray-600">Você ganhou (1) chance de Raspa e ganhar prêmios incríveis!</p>
-            <p className="text-gray-600">Os prêmios variam de R$1,00 a R$30.000,00 Reais!</p>
-            <p className="text-gray-600">Receba seu Prêmio Via PIX e receba imediatamente!</p>
-            <p className="text-gray-600">Para participar e só aberta o Botão "QUERO PARTICIPAR" abaixo!</p>
-            <div className="flex items-center gap-2">
-              <span className="h-6 w-6 rounded-full bg-green-500 border-2 border-green-800"></span>
-              <p className="font-bold text-lg">Liberado até: <span className="text-green-600">25/12/2025</span></p>
+      <main className="flex-grow flex flex-col items-center w-full">
+        {scratchCardImage && (
+            <div className="w-full my-4">
+                <Image
+                    src={scratchCardImage.imageUrl}
+                    alt={scratchCardImage.description}
+                    width={350}
+                    height={351}
+                    layout="responsive"
+                    className="w-full"
+                    data-ai-hint={scratchCardImage.imageHint}
+                />
             </div>
-            <Button className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 text-xl rounded-full">
-              QUERO PARTICIPAR
-            </Button>
-          </CardContent>
-        </Card>
+        )}
+
+        <div className="w-full max-w-md mx-auto px-4 mb-4">
+            <Card className="w-full bg-white text-gray-800 p-6 rounded-lg shadow-md">
+                <CardContent className="flex flex-col items-center justify-center text-center space-y-4 p-0">
+                <h2 className="text-3xl font-bold text-green-800">Raspou, Achou Ganhou!</h2>
+                <p className="text-gray-600">Você ganhou (1) chance de Raspa e ganhar prêmios incríveis!</p>
+                <p className="text-gray-600">Os prêmios variam de R$1,00 a R$30.000,00 Reais!</p>
+                <p className="text-gray-600">Receba seu Prêmio Via PIX e receba imediatamente!</p>
+                <p className="text-gray-600">Para participar e só aberta o Botão "QUERO PARTICIPAR" abaixo!</p>
+                <div className="flex items-center gap-2">
+                    <span className="h-6 w-6 rounded-full bg-green-500 border-2 border-green-800"></span>
+                    <p className="font-bold text-lg">Liberado até: <span className="text-green-600">25/12/2025</span></p>
+                </div>
+                <Button className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 text-xl rounded-full">
+                    QUERO PARTICIPAR
+                </Button>
+                </CardContent>
+            </Card>
+        </div>
       </main>
+
+      <footer className="w-full bg-white text-gray-800 mt-auto">
+        <div className="border-t-8 border-red-600"></div>
+        <div className="flex flex-col items-center gap-4 py-8 max-w-md mx-auto">
+          {bottomLogo && (
+            <div className="relative w-36 h-10">
+              <Image
+                src={bottomLogo.imageUrl}
+                alt={bottomLogo.description}
+                fill
+                style={{ objectFit: 'contain' }}
+                data-ai-hint={bottomLogo.imageHint}
+              />
+            </div>
+          )}
+          <p className="text-sm text-gray-500">© Raspadinha</p>
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-gray-500">
+            <a href="#" className="hover:underline">Segurança</a>
+            <span className="hidden sm:inline">|</span>
+            <a href="#" className="hover:underline">Política de Privacidade</a>
+            <span className="hidden sm:inline">|</span>
+            <a href="#" className="hover:underline">Termos de Uso</a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
