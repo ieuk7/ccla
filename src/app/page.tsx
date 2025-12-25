@@ -115,9 +115,6 @@ const PrizeComponent = () => {
 
     return (
         <div className="bg-white w-full h-full rounded-md flex flex-col items-center justify-center text-center p-4">
-            <h2 className="text-xl font-bold text-teal-800">Parabéns!</h2>
-            <p className="text-gray-600 text-sm">Você encontrou 3 valores iguais!</p>
-            
             <div className="grid grid-cols-3 gap-2 my-4">
                 {prizes.map((prize, index) => (
                     <div key={index} className="bg-teal-800 rounded-lg p-2 flex items-center justify-center aspect-square">
