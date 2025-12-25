@@ -60,7 +60,7 @@ export default function Home() {
 
         <div className="space-y-2 px-4">
           <Card className="bg-green-700 border-none">
-            <CardContent className="p-3 flex items-center justify-center gap-2">
+            <CardContent className="p-2 flex items-center justify-center gap-2">
               <span className="h-3 w-3 bg-green-400 rounded-full animate-pulse"></span>
               <p className="text-white font-bold">
                 Online agora: <span className="text-yellow-300">789019</span>
@@ -68,7 +68,7 @@ export default function Home() {
             </CardContent>
           </Card>
           <Card className="bg-green-700 border-none">
-            <CardContent className="p-3 flex items-center justify-center gap-2">
+            <CardContent className="p-2 flex items-center justify-center gap-2">
               <span className="h-3 w-3 bg-green-400 rounded-full"></span>
               <p className="text-white font-bold">
                 Pagos hoje: <span className="text-yellow-300">R$ 1.589.162,25</span>
