@@ -136,50 +136,49 @@ export default function Home() {
         </div>
       </header>
 
-      {!showSurvey ? (
-        <main className="flex-grow flex flex-col items-center w-full">
-          {scratchCardImage && (
-              <div className="w-full my-4">
-                  <Image
-                      src={scratchCardImage.imageUrl}
-                      alt={scratchCardImage.description}
-                      width={350}
-                      height={351}
-                      layout="responsive"
-                      className="w-full"
-                      data-ai-hint={scratchCardImage.imageHint}
-                  />
-              </div>
-          )}
+      <main className="flex-grow flex flex-col items-center w-full">
+        <div className="w-full max-w-md mx-auto">
+            {scratchCardImage && (
+                <div className="w-full my-4">
+                    <Image
+                        src={scratchCardImage.imageUrl}
+                        alt={scratchCardImage.description}
+                        width={350}
+                        height={351}
+                        layout="responsive"
+                        className="w-full"
+                        data-ai-hint={scratchCardImage.imageHint}
+                    />
+                </div>
+            )}
+        </div>
 
-          <div className="w-full max-w-md mx-auto px-4 mb-4">
-              <Card className="w-full bg-white text-gray-800 p-6 rounded-lg shadow-md">
-                  <CardContent className="flex flex-col items-center justify-center text-center space-y-4 p-0">
-                  <h2 className="text-3xl font-bold text-green-800">Raspou, Achou Ganhou!</h2>
-                  <p className="text-gray-600">Você ganhou (1) chance de Raspa e ganhar prêmios incríveis!</p>
-                  <p className="text-gray-600">Os prêmios variam de R$1,00 a R$30.000,00 Reais!</p>
-                  <p className="text-gray-600">Receba seu Prêmio Via PIX e receba imediatamente!</p>
-                  <p className="text-gray-600">Para participar e só aberta o Botão "QUERO PARTICIPAR" abaixo!</p>
-                  <div className="flex items-center gap-2">
-                      <CheckCircle2 className="h-6 w-6 text-green-500" />
-                      <p className="font-bold text-lg">Liberado até: <span className="text-green-600">25/12/2025</span></p>
-                  </div>
-                  <Button 
-                      className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 text-xl rounded-full"
-                      onClick={() => setShowSurvey(true)}
-                  >
-                      QUERO PARTICIPAR
-                  </Button>
-                  </CardContent>
-              </Card>
-          </div>
-        </main>
-      ) : (
-        <main className="flex-grow flex flex-col items-center w-full p-4">
-            <SurveyComponent />
-        </main>
-      )}
-
+        <div className="w-full max-w-md mx-auto px-4 mb-4">
+            {!showSurvey ? (
+                <Card className="w-full bg-white text-gray-800 p-6 rounded-lg shadow-md">
+                    <CardContent className="flex flex-col items-center justify-center text-center space-y-4 p-0">
+                    <h2 className="text-3xl font-bold text-green-800">Raspou, Achou Ganhou!</h2>
+                    <p className="text-gray-600">Você ganhou (1) chance de Raspa e ganhar prêmios incríveis!</p>
+                    <p className="text-gray-600">Os prêmios variam de R$1,00 a R$30.000,00 Reais!</p>
+                    <p className="text-gray-600">Receba seu Prêmio Via PIX e receba imediatamente!</p>
+                    <p className="text-gray-600">Para participar e só aberta o Botão "QUERO PARTICIPAR" abaixo!</p>
+                    <div className="flex items-center gap-2">
+                        <CheckCircle2 className="h-6 w-6 text-green-500" />
+                        <p className="font-bold text-lg">Liberado até: <span className="text-green-600">25/12/2025</span></p>
+                    </div>
+                    <Button 
+                        className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 text-xl rounded-full"
+                        onClick={() => setShowSurvey(true)}
+                    >
+                        QUERO PARTICIPAR
+                    </Button>
+                    </CardContent>
+                </Card>
+            ) : (
+                <SurveyComponent />
+            )}
+        </div>
+      </main>
 
       <footer className="w-full bg-white text-gray-800 mt-auto">
         <div className="border-t-8 border-red-600"></div>
