@@ -84,7 +84,6 @@ export default function Home() {
                     alt={scratchCardImage.description}
                     width={350}
                     height={351}
-                    className="rounded-lg"
                     data-ai-hint={scratchCardImage.imageHint}
                 />
             </div>
