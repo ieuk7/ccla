@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "top-banner",
+      "description": "Coca-Cola top banner logo",
+      "imageUrl": "https://s3.typebot.io/public/workspaces/cmj62bxvv000fju04wwudfwgk/typebots/cmjm03b980001ju04osldvx0v/blocks/njdzwnwrfv1pt9s0s6t315p2?v=1766701052091",
+      "imageHint": "logo banner"
+    },
+    {
+      "id": "scratch-card-fg",
+      "description": "Scratch card foreground image",
+      "imageUrl": "https://i.imgur.com/8M732gg.png",
+      "imageHint": "scratch card"
+    },
+    {
+      "id": "bottom-logo",
+      "description": "Coca-Cola bottom logo",
+      "imageUrl": "https://i.imgur.com/MMdmZxi.png",
+      "imageHint": "logo"
+    }
+  ]
 }
