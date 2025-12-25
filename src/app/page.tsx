@@ -93,8 +93,8 @@ export default function Home() {
           </div>
       )}
 
-      <main className="flex-grow flex flex-col items-center p-4 w-full max-w-md mx-auto">
-        <Card className="w-full bg-white text-gray-800 p-6 rounded-lg border-4 border-red-600">
+      <main className="flex-grow flex flex-col items-center w-full max-w-md mx-auto">
+        <Card className="w-full bg-white text-gray-800 p-6 rounded-none border-none shadow-none">
           <CardContent className="flex flex-col items-center justify-center text-center space-y-4 p-0">
             <h2 className="text-3xl font-bold text-green-800">Raspou, Achou Ganhou!</h2>
             <p className="text-gray-600">Você ganhou (1) chance de Raspa e ganhar prêmios incríveis!</p>
