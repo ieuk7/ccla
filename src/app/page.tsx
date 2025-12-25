@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { MapPin } from 'lucide-react';
+import ScratchCardWrapper from '@/components/scratch-card-wrapper';
 
 const winners = [
   { name: 'Pedro R.', amount: 'R$800', location: 'São Paulo' },
@@ -92,6 +92,9 @@ export default function Home() {
         )}
 
       </header>
+      <main className="flex-grow flex flex-col items-center justify-center p-4">
+        <ScratchCardWrapper />
+      </main>
     </div>
   );
 }
