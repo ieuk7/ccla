@@ -3,11 +3,20 @@
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent } from '@/components/ui/card';
-import { MapPin, CheckCircle2 } from 'lucide-react';
+import { MapPin, CheckCircle2, Gift, PartyPopper } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Progress } from '@/components/ui/progress';
 import { ScratchCard } from '@/components/ScratchCard';
+import Confetti from 'react-confetti';
+import { 
+  Dialog, 
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter
+} from '@/components/ui/dialog';
 
 const winners = [
   { name: 'Pedro R.', amount: 'R$800', location: 'São Paulo' },
@@ -127,7 +136,7 @@ const PrizeComponent = () => {
 };
 
 
-const ScratchCardReward = () => {
+const ScratchCardReward = ({ onScratchComplete }: { onScratchComplete: () => void }) => {
     return (
       <Card className="w-full max-w-md mx-auto bg-white text-gray-800 p-6 rounded-lg shadow-md">
         <CardContent className="flex flex-col items-center justify-center text-center space-y-4 p-0">
@@ -137,6 +146,7 @@ const ScratchCardReward = () => {
             <ScratchCard
                 finishPercent={60}
                 brushSize={40}
+                onComplete={onScratchComplete}
                 image="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
             >
                 <PrizeComponent />
@@ -147,16 +157,70 @@ const ScratchCardReward = () => {
     );
   };
 
+const PrizeModal = ({ open, onOpenChange }: { open: boolean, onOpenChange: (open: boolean) => void }) => {
+    const [showConfetti, setShowConfetti] = useState(false);
+    const [windowSize, setWindowSize] = useState({ width: 0, height: 0 });
+  
+    useEffect(() => {
+      if (open) {
+        setShowConfetti(true);
+      }
+    }, [open]);
+
+    useEffect(() => {
+        const handleResize = () => {
+            setWindowSize({ width: window.innerWidth, height: window.innerHeight });
+        };
+        window.addEventListener('resize', handleResize);
+        handleResize();
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+  
+    return (
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        {showConfetti && <Confetti width={windowSize.width} height={windowSize.height} recycle={false} onConfettiComplete={() => setShowConfetti(false)} />}
+        <DialogContent className="sm:max-w-[425px] bg-white text-gray-800 rounded-lg">
+          <DialogHeader className="items-center">
+            <div className="bg-green-100 p-3 rounded-full">
+              <PartyPopper className="h-10 w-10 text-green-600" />
+            </div>
+            <DialogTitle className="text-2xl font-bold text-green-800">Parabéns!</DialogTitle>
+            <DialogDescription className="text-center text-gray-600">
+              Você ganhou um prêmio incrível!
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-col items-center justify-center p-4 space-y-4">
+              <Gift className="h-20 w-20 text-red-500" />
+              <p className="text-4xl font-bold text-gray-900">R$ 500,00</p>
+          </div>
+          <DialogFooter>
+            <Button 
+                className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 text-lg rounded-full"
+                onClick={() => onOpenChange(false)}
+            >
+              RECEBER PRÊMIO
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    )
+  }
+
 
 export default function Home() {
   const [showSurvey, setShowSurvey] = useState(false);
   const [surveyCompleted, setSurveyCompleted] = useState(false);
+  const [prizeRevealed, setPrizeRevealed] = useState(false);
   const cocaColaLogo = PlaceHolderImages.find((img) => img.id === 'top-banner');
   const scratchCardImage = PlaceHolderImages.find((img) => img.id === 'scratch-card-fg');
   const bottomLogo = PlaceHolderImages.find((img) => img.id === 'bottom-logo');
   
   const handleSurveyComplete = () => {
     setSurveyCompleted(true);
+  };
+
+  const handleScratchComplete = () => {
+    setPrizeRevealed(true);
   };
 
   return (
@@ -258,9 +322,10 @@ export default function Home() {
             ) : !surveyCompleted ? (
                 <SurveyComponent onComplete={handleSurveyComplete} />
             ) : (
-                <ScratchCardReward />
+                <ScratchCardReward onScratchComplete={handleScratchComplete} />
             )}
         </div>
+        <PrizeModal open={prizeRevealed} onOpenChange={setPrizeRevealed} />
       </main>
 
       <footer className="w-full bg-white text-gray-800 mt-auto">

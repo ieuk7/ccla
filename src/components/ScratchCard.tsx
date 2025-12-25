@@ -7,9 +7,10 @@ type ScratchCardProps = {
   brushSize: number;
   image: string;
   children: React.ReactNode;
+  onComplete?: () => void;
 };
 
-export const ScratchCard: React.FC<ScratchCardProps> = ({ finishPercent, brushSize, image, children }) => {
+export const ScratchCard: React.FC<ScratchCardProps> = ({ finishPercent, brushSize, image, children, onComplete }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isScratching, setIsScratching] = useState(false);
@@ -30,7 +31,7 @@ export const ScratchCard: React.FC<ScratchCardProps> = ({ finishPercent, brushSi
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || dimensions.width === 0 || dimensions.height === 0) return;
+    if (!canvas || dimensions.width === 0 || dimensions.height === 0 || isFinished) return;
     
     const context = canvas.getContext('2d');
     if (!context) return;
@@ -49,7 +50,7 @@ export const ScratchCard: React.FC<ScratchCardProps> = ({ finishPercent, brushSi
           context.drawImage(img, 0, 0, dimensions.width, dimensions.height);
         };
     }
-  }, [image, dimensions]);
+  }, [image, dimensions, isFinished]);
 
   const getBrushPos = (xRef: number, yRef: number) => {
     const canvas = canvasRef.current;
@@ -79,6 +80,7 @@ export const ScratchCard: React.FC<ScratchCardProps> = ({ finishPercent, brushSi
     const percent = (transparentPixelCount / (canvas.width * canvas.height)) * 100;
     if (percent >= finishPercent) {
       setIsFinished(true);
+      onComplete?.();
     }
   }
 
@@ -122,7 +124,7 @@ export const ScratchCard: React.FC<ScratchCardProps> = ({ finishPercent, brushSi
   
   return (
     <div ref={containerRef} style={{ position: 'relative', width: '100%', height: '100%', margin: '0 auto' }}>
-      <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
+      <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', visibility: isFinished ? 'visible' : 'hidden' }}>
         {children}
       </div>
       {!isFinished && (
