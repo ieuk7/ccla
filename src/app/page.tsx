@@ -13,11 +13,11 @@ const winners = [
 
 export default function Home() {
   const cocaColaLogo = PlaceHolderImages.find((img) => img.id === 'top-banner');
-  const christmasBanner = {
-      id: 'christmas-banner',
-      description: 'Banner de Natal da Coca-Cola',
-      imageUrl: 'https://i.imgur.com/e53sSgH.png', // URL da imagem do banner de Natal
-      imageHint: 'presente natal',
+  const scratchCardImage = {
+      id: 'scratch-card',
+      description: 'Imagem de raspadinha',
+      imageUrl: 'https://i.imgur.com/8M732gg.png',
+      imageHint: 'raspadinha',
     };
   
   return (
@@ -77,15 +77,15 @@ export default function Home() {
           </Card>
         </div>
 
-        {christmasBanner && (
-            <div className="relative aspect-[16/9] w-full mt-4">
+        {scratchCardImage && (
+            <div className="flex justify-center mt-4">
                  <Image
-                    src={christmasBanner.imageUrl}
-                    alt={christmasBanner.description}
-                    fill
+                    src={scratchCardImage.imageUrl}
+                    alt={scratchCardImage.description}
+                    width={350}
+                    height={351}
                     className="rounded-lg"
-                    style={{ objectFit: 'cover' }}
-                    data-ai-hint={christmasBanner.imageHint}
+                    data-ai-hint={scratchCardImage.imageHint}
                 />
             </div>
         )}
