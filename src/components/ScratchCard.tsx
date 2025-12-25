@@ -1,40 +1,55 @@
 "use client"
 
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useEffect, useState, useLayoutEffect } from 'react';
 
 type ScratchCardProps = {
-  width: number;
-  height: number;
-  image: string;
   finishPercent: number;
   brushSize: number;
+  image: string;
   children: React.ReactNode;
 };
 
-export const ScratchCard: React.FC<ScratchCardProps> = ({ width, height, image, finishPercent, brushSize, children }) => {
+export const ScratchCard: React.FC<ScratchCardProps> = ({ finishPercent, brushSize, image, children }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const [isScratching, setIsScratching] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
+  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
+
+  useLayoutEffect(() => {
+    const updateSize = () => {
+      if (containerRef.current) {
+        const { width, height } = containerRef.current.getBoundingClientRect();
+        setDimensions({ width, height });
+      }
+    };
+    window.addEventListener('resize', updateSize);
+    updateSize();
+    return () => window.removeEventListener('resize', updateSize);
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || dimensions.width === 0 || dimensions.height === 0) return;
     
     const context = canvas.getContext('2d');
     if (!context) return;
     
+    canvas.width = dimensions.width;
+    canvas.height = dimensions.height;
+
     if (image.startsWith('data:image')) {
         context.fillStyle = '#16a34a'; // green-600
-        context.fillRect(0, 0, width, height);
+        context.fillRect(0, 0, dimensions.width, dimensions.height);
     } else {
         const img = new Image();
         img.crossOrigin = 'Anonymous';
         img.src = image;
         img.onload = () => {
-          context.drawImage(img, 0, 0, width, height);
+          context.drawImage(img, 0, 0, dimensions.width, dimensions.height);
         };
     }
-  }, [image, width, height]);
+  }, [image, dimensions]);
 
   const getBrushPos = (xRef: number, yRef: number) => {
     const canvas = canvasRef.current;
@@ -106,15 +121,13 @@ export const ScratchCard: React.FC<ScratchCardProps> = ({ width, height, image, 
   };
   
   return (
-    <div style={{ position: 'relative', width: `${width}px`, height: `${height}px`, margin: '0 auto' }}>
+    <div ref={containerRef} style={{ position: 'relative', width: '100%', height: '100%', margin: '0 auto' }}>
       <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
         {children}
       </div>
       {!isFinished && (
         <canvas
             ref={canvasRef}
-            width={width}
-            height={height}
             style={{ position: 'absolute', top: 0, left: 0, cursor: 'crosshair', touchAction: 'none' }}
             onMouseDown={handleStart}
             onMouseMove={draw}

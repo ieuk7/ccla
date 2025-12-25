@@ -109,7 +109,7 @@ const SurveyComponent = ({ onComplete }: { onComplete: () => void }) => {
 const PrizeComponent = () => {
     const bottomLogo = PlaceHolderImages.find((img) => img.id === 'bottom-logo');
     return (
-        <div className="bg-white w-full aspect-[350/351] rounded-md flex flex-col items-center justify-center text-center p-6">
+        <div className="bg-white w-full h-full rounded-md flex flex-col items-center justify-center text-center p-6">
             <p className="text-gray-600">Parabéns! Você ganhou:</p>
             <p className="text-5xl font-bold text-green-600 my-4">R$30.000,00</p>
             {bottomLogo && (
@@ -137,10 +137,8 @@ const ScratchCardReward = () => {
         <CardContent className="flex flex-col items-center justify-center text-center space-y-4 p-0">
           <h2 className="text-3xl font-bold text-teal-800">Raspadinha Liberada!</h2>
           <p className="text-gray-600">Raspe a área abaixo para revelar seu Prêmio.</p>
-          <div className="w-full relative">
+          <div className="w-full max-w-[350px] aspect-[350/351] relative">
             <ScratchCard
-                width={350}
-                height={351}
                 finishPercent={60}
                 brushSize={40}
                 image="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
