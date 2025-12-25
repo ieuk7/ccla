@@ -39,11 +39,11 @@ const SurveyComponent = () => {
             {options.map((option) => (
               <Button
                 key={option.id}
-                variant={selected === option.id ? 'default' : 'outline'}
-                className={`w-full justify-start text-left h-auto py-3 px-4 rounded-lg ${
+                variant={'outline'}
+                className={`w-full justify-start text-left h-auto py-3 px-4 rounded-lg text-white border-none ${
                     selected === option.id
-                      ? 'bg-teal-700 text-white border-teal-700'
-                      : 'bg-teal-800 text-white border-teal-800 hover:bg-teal-700'
+                      ? 'bg-red-500 hover:bg-red-600'
+                      : 'bg-teal-800 hover:bg-teal-700'
                   }`}
                 onClick={() => setSelected(option.id)}
               >
