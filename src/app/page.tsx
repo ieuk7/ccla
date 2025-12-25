@@ -16,27 +16,69 @@ const winners = [
   { name: 'Ricardo L.', amount: 'R$150', location: 'Fortaleza' },
 ];
 
-const SurveyComponent = () => {
-    const [selected, setSelected] = useState<string | null>(null);
-
-    const options = [
+const surveyQuestions = [
+    {
+      questionNumber: 1,
+      questionText: 'Como você avalia sua experiência geral com a Coca-Cola?',
+      options: [
         { id: 'a', label: 'Excelente' },
         { id: 'b', label: 'Boa' },
         { id: 'c', label: 'Regular' },
         { id: 'd', label: 'Ruim' },
-      ];
+      ],
+      progress: 33,
+    },
+    {
+      questionNumber: 2,
+      questionText: 'Quantos anos você tem?',
+      options: [
+        { id: 'a', label: '14-18' },
+        { id: 'b', label: '19-40' },
+        { id: 'c', label: '40-50' },
+        { id: 'd', label: '+51' },
+      ],
+      progress: 66,
+    },
+    {
+      questionNumber: 3,
+      questionText: 'Com que frequência você consome produtos da Coca-Cola?',
+      options: [
+        { id: 'a', label: 'Diariamente' },
+        { id: 'b', label: 'Semanalmente' },
+        { id: 'c', label: 'Mensalmente' },
+        { id: 'd', label: 'Raramente' },
+      ],
+      progress: 100,
+    },
+  ];
+
+const SurveyComponent = () => {
+    const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+    const [selected, setSelected] = useState<string | null>(null);
+
+    const handleNextQuestion = () => {
+        if (currentQuestionIndex < surveyQuestions.length - 1) {
+            setCurrentQuestionIndex(currentQuestionIndex + 1);
+            setSelected(null);
+        } else {
+            // Handle survey completion
+            console.log('Survey completed!');
+        }
+    };
+    
+    const currentQuestion = surveyQuestions[currentQuestionIndex];
 
   return (
     <Card className="w-full max-w-md mx-auto bg-white text-gray-800 p-6 rounded-lg shadow-md">
       <CardContent className="flex flex-col items-center justify-center text-center space-y-4 p-0">
         <h2 className="text-2xl font-bold text-gray-800">Conte-nos sua opinião</h2>
         <p className="text-gray-500">Responda 3 perguntas rápidas para avançar.</p>
-        <Progress value={33} className="w-full h-2" />
+        <Progress value={currentQuestion.progress} className="w-full h-2" />
         
         <div className="text-left w-full space-y-4 pt-4">
-            <p className="font-semibold">1. Como você avalia sua experiência geral com a Coca-Cola?</p>
+            <p className="font-semibold">{currentQuestion.questionNumber}. {currentQuestion.questionText}</p>
             <div className="flex flex-col space-y-2">
-            {options.map((option) => (
+            {currentQuestion.options.map((option) => (
               <Button
                 key={option.id}
                 variant={'outline'}
@@ -53,8 +95,11 @@ const SurveyComponent = () => {
           </div>
         </div>
 
-        <Button className="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 text-lg rounded-full mt-4">
-          Próxima Pergunta
+        <Button 
+          className="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 text-lg rounded-full mt-4"
+          onClick={handleNextQuestion}
+        >
+          {currentQuestionIndex < surveyQuestions.length - 1 ? 'Próxima Pergunta' : 'Finalizar'}
         </Button>
       </CardContent>
     </Card>
@@ -65,18 +110,8 @@ const SurveyComponent = () => {
 export default function Home() {
   const [showSurvey, setShowSurvey] = useState(false);
   const cocaColaLogo = PlaceHolderImages.find((img) => img.id === 'top-banner');
-  const scratchCardImage = {
-      id: 'scratch-card',
-      description: 'Imagem de raspadinha',
-      imageUrl: 'https://i.imgur.com/8M732gg.png',
-      imageHint: 'raspadinha',
-    };
-    const bottomLogo = {
-      id: 'bottom-logo',
-      description: 'Logotipo da Coca-Cola no rodapé',
-      imageUrl: 'https://i.imgur.com/MMdmZxi.png',
-      imageHint: 'logo',
-    };
+  const scratchCardImage = PlaceHolderImages.find((img) => img.id === 'scratch-card-fg');
+    const bottomLogo = PlaceHolderImages.find((img) => img.id === 'bottom-logo');
   
   return (
     <div className="flex flex-col items-center bg-red-600 text-foreground min-h-screen">
