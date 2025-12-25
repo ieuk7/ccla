@@ -122,10 +122,6 @@ const PrizeComponent = () => {
                     </div>
                 ))}
             </div>
-            
-            <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 text-lg rounded-full mt-4">
-                RECEBER PRÊMIO
-            </Button>
         </div>
     )
 };
