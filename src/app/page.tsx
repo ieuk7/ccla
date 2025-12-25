@@ -59,7 +59,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="space-y-1 px-0">
+        <div className="space-y-1">
           <Card className="bg-green-700 border-none rounded-none">
             <CardContent className="p-1 flex items-center justify-center gap-2">
               <span className="h-3 w-3 bg-green-400 rounded-full animate-pulse"></span>
@@ -77,20 +77,22 @@ export default function Home() {
             </CardContent>
           </Card>
         </div>
-
-        {scratchCardImage && (
-            <div className="flex justify-center mt-4 px-4">
-                 <Image
-                    src={scratchCardImage.imageUrl}
-                    alt={scratchCardImage.description}
-                    width={350}
-                    height={351}
-                    data-ai-hint={scratchCardImage.imageHint}
-                />
-            </div>
-        )}
-
       </header>
+      
+      {scratchCardImage && (
+          <div className="w-full my-4">
+               <Image
+                  src={scratchCardImage.imageUrl}
+                  alt={scratchCardImage.description}
+                  width={350}
+                  height={351}
+                  layout="responsive"
+                  className="w-full"
+                  data-ai-hint={scratchCardImage.imageHint}
+              />
+          </div>
+      )}
+
       <main className="flex-grow flex flex-col items-center p-4 w-full max-w-md mx-auto">
         <Card className="w-full bg-white text-gray-800 p-6 rounded-lg border-4 border-red-600">
           <CardContent className="flex flex-col items-center justify-center text-center space-y-4 p-0">
