@@ -25,7 +25,7 @@ export default function Home() {
     <div className="flex flex-col items-center bg-background text-foreground min-h-screen">
       <header className="w-full max-w-md mx-auto py-4 space-y-4">
         {cocaColaLogo && (
-          <div className="relative h-20 w-full px-4">
+          <div className="relative h-20 w-full">
             <Image
               src={cocaColaLogo.imageUrl}
               alt={cocaColaLogo.description}
@@ -93,8 +93,8 @@ export default function Home() {
           </div>
       )}
 
-      <main className="flex-grow flex flex-col items-center w-full max-w-md mx-auto">
-        <Card className="w-full bg-white text-gray-800 p-6 rounded-none border-none shadow-none">
+      <main className="flex-grow flex flex-col items-center w-full max-w-md mx-auto px-4">
+        <Card className="w-full bg-white text-gray-800 p-6 rounded-lg shadow-md">
           <CardContent className="flex flex-col items-center justify-center text-center space-y-4 p-0">
             <h2 className="text-3xl font-bold text-green-800">Raspou, Achou Ganhou!</h2>
             <p className="text-gray-600">Você ganhou (1) chance de Raspa e ganhar prêmios incríveis!</p>
