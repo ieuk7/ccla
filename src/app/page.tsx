@@ -107,23 +107,29 @@ const SurveyComponent = ({ onComplete }: { onComplete: () => void }) => {
 };
 
 const PrizeComponent = () => {
-    const bottomLogo = PlaceHolderImages.find((img) => img.id === 'bottom-logo');
+    const prizes = [
+        'R$500', 'R$500', 'R$500',
+        'R$1', 'R$1', 'R$800',
+        'R$500', 'R$800', 'R$500'
+      ];
+
     return (
-        <div className="bg-white w-full h-full rounded-md flex flex-col items-center justify-center text-center p-6">
-            <p className="text-gray-600">Parabéns! Você ganhou:</p>
-            <p className="text-5xl font-bold text-green-600 my-4">R$30.000,00</p>
-            {bottomLogo && (
-                <div className="relative w-36 h-10 mt-4">
-                    <Image
-                        src={bottomLogo.imageUrl}
-                        alt={bottomLogo.description}
-                        fill
-                        style={{ objectFit: 'contain' }}
-                        data-ai-hint={bottomLogo.imageHint}
-                    />
-                </div>
-            )}
-            <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 text-lg rounded-full mt-6">
+        <div className="bg-white w-full h-full rounded-md flex flex-col items-center justify-center text-center p-4">
+            <h2 className="text-xl font-bold text-teal-800">Parabéns!</h2>
+            <p className="text-gray-600 text-sm">Você encontrou 3 valores iguais!</p>
+            
+            <div className="grid grid-cols-3 gap-2 my-4">
+                {prizes.map((prize, index) => (
+                    <div key={index} className="bg-teal-800 rounded-lg p-2 flex items-center justify-center aspect-square">
+                        <p className="text-white font-bold text-lg md:text-xl">{prize}</p>
+                    </div>
+                ))}
+            </div>
+
+            <p className="text-gray-600 text-sm">Você ganhou:</p>
+            <p className="text-4xl font-bold text-green-600 my-2">R$500,00</p>
+            
+            <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 text-lg rounded-full mt-4">
                 RECEBER PRÊMIO
             </Button>
         </div>
