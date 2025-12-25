@@ -52,7 +52,7 @@ const surveyQuestions = [
     },
   ];
 
-const SurveyComponent = () => {
+const SurveyComponent = ({ onComplete }: { onComplete: () => void }) => {
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
     const [selected, setSelected] = useState<string | null>(null);
 
@@ -61,8 +61,7 @@ const SurveyComponent = () => {
             setCurrentQuestionIndex(currentQuestionIndex + 1);
             setSelected(null);
         } else {
-            // Handle survey completion
-            console.log('Survey completed!');
+            onComplete();
         }
     };
     
@@ -106,13 +105,30 @@ const SurveyComponent = () => {
   );
 };
 
+const ScratchCardReward = () => {
+    return (
+      <Card className="w-full max-w-md mx-auto bg-white text-gray-800 p-6 rounded-lg shadow-md">
+        <CardContent className="flex flex-col items-center justify-center text-center space-y-4 p-0">
+          <h2 className="text-3xl font-bold text-teal-800">Raspadinha Liberada!</h2>
+          <p className="text-gray-600">Raspe a área abaixo para revelar seu Prêmio.</p>
+          <div className="bg-teal-900 w-full h-64 rounded-md"></div>
+        </CardContent>
+      </Card>
+    );
+  };
+
 
 export default function Home() {
   const [showSurvey, setShowSurvey] = useState(false);
+  const [surveyCompleted, setSurveyCompleted] = useState(false);
   const cocaColaLogo = PlaceHolderImages.find((img) => img.id === 'top-banner');
   const scratchCardImage = PlaceHolderImages.find((img) => img.id === 'scratch-card-fg');
   const bottomLogo = PlaceHolderImages.find((img) => img.id === 'bottom-logo');
   
+  const handleSurveyComplete = () => {
+    setSurveyCompleted(true);
+  };
+
   return (
     <div className="flex flex-col items-center bg-red-600 text-foreground min-h-screen">
       <header className="w-full max-w-md mx-auto py-4 space-y-4">
@@ -209,8 +225,10 @@ export default function Home() {
                     </Button>
                     </CardContent>
                 </Card>
+            ) : !surveyCompleted ? (
+                <SurveyComponent onComplete={handleSurveyComplete} />
             ) : (
-                <SurveyComponent />
+                <ScratchCardReward />
             )}
         </div>
       </main>
