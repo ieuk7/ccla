@@ -125,9 +125,6 @@ const PrizeComponent = () => {
                     </div>
                 ))}
             </div>
-
-            <p className="text-gray-600 text-sm">Você ganhou:</p>
-            <p className="text-4xl font-bold text-green-600 my-2">R$500,00</p>
             
             <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 text-lg rounded-full mt-4">
                 RECEBER PRÊMIO
