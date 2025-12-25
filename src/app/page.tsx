@@ -7,6 +7,7 @@ import { MapPin, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { Progress } from '@/components/ui/progress';
+import { ScratchCard } from '@/components/ScratchCard';
 
 const winners = [
   { name: 'Pedro R.', amount: 'R$800', location: 'São Paulo' },
@@ -105,13 +106,49 @@ const SurveyComponent = ({ onComplete }: { onComplete: () => void }) => {
   );
 };
 
+const PrizeComponent = () => {
+    const bottomLogo = PlaceHolderImages.find((img) => img.id === 'bottom-logo');
+    return (
+        <div className="bg-white w-full aspect-[350/351] rounded-md flex flex-col items-center justify-center text-center p-6">
+            <p className="text-gray-600">Parabéns! Você ganhou:</p>
+            <p className="text-5xl font-bold text-green-600 my-4">R$30.000,00</p>
+            {bottomLogo && (
+                <div className="relative w-36 h-10 mt-4">
+                    <Image
+                        src={bottomLogo.imageUrl}
+                        alt={bottomLogo.description}
+                        fill
+                        style={{ objectFit: 'contain' }}
+                        data-ai-hint={bottomLogo.imageHint}
+                    />
+                </div>
+            )}
+            <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 text-lg rounded-full mt-6">
+                RECEBER PRÊMIO
+            </Button>
+        </div>
+    )
+};
+
+
 const ScratchCardReward = () => {
+    const scratchCardImage = PlaceHolderImages.find((img) => img.id === 'scratch-card-fg');
+    if (!scratchCardImage) return null;
+
     return (
       <Card className="w-full max-w-md mx-auto bg-white text-gray-800 p-6 rounded-lg shadow-md">
         <CardContent className="flex flex-col items-center justify-center text-center space-y-4 p-0">
           <h2 className="text-3xl font-bold text-teal-800">Raspadinha Liberada!</h2>
           <p className="text-gray-600">Raspe a área abaixo para revelar seu Prêmio.</p>
-          <div className="bg-teal-900 w-full h-64 rounded-md"></div>
+          <div className="w-full relative">
+            <ScratchCard
+                width={350}
+                height={351}
+                image={scratchCardImage.imageUrl}
+            >
+                <PrizeComponent />
+            </ScratchCard>
+          </div>
         </CardContent>
       </Card>
     );
