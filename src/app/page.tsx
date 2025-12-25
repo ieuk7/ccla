@@ -41,12 +41,12 @@ const surveyQuestions = [
     },
     {
       questionNumber: 3,
-      questionText: 'Com que frequência você consome produtos da Coca-Cola?',
+      questionText: 'Como você ficou sabendo da nossa promoção?',
       options: [
-        { id: 'a', label: 'Diariamente' },
-        { id: 'b', label: 'Semanalmente' },
-        { id: 'c', label: 'Mensalmente' },
-        { id: 'd', label: 'Raramente' },
+        { id: 'a', label: 'Instagram' },
+        { id: 'b', label: 'Whatsapp' },
+        { id: 'c', label: 'Facebook' },
+        { id: 'd', label: 'Outro' },
       ],
       progress: 100,
     },
@@ -99,7 +99,7 @@ const SurveyComponent = () => {
           className="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 text-lg rounded-full mt-4"
           onClick={handleNextQuestion}
         >
-          {currentQuestionIndex < surveyQuestions.length - 1 ? 'Próxima Pergunta' : 'Finalizar'}
+          {currentQuestionIndex < surveyQuestions.length - 1 ? 'Próxima Pergunta' : 'Revelar Prêmio'}
         </Button>
       </CardContent>
     </Card>
@@ -111,13 +111,13 @@ export default function Home() {
   const [showSurvey, setShowSurvey] = useState(false);
   const cocaColaLogo = PlaceHolderImages.find((img) => img.id === 'top-banner');
   const scratchCardImage = PlaceHolderImages.find((img) => img.id === 'scratch-card-fg');
-    const bottomLogo = PlaceHolderImages.find((img) => img.id === 'bottom-logo');
+  const bottomLogo = PlaceHolderImages.find((img) => img.id === 'bottom-logo');
   
   return (
     <div className="flex flex-col items-center bg-red-600 text-foreground min-h-screen">
       <header className="w-full max-w-md mx-auto py-4 space-y-4">
         {cocaColaLogo && (
-          <div className="relative h-20 w-full px-4">
+          <div className="relative h-20 w-full">
             <Image
               src={cocaColaLogo.imageUrl}
               alt={cocaColaLogo.description}
@@ -173,7 +173,7 @@ export default function Home() {
 
       <main className="flex-grow flex flex-col items-center w-full">
         <div className="w-full max-w-md mx-auto">
-            {scratchCardImage && (
+            {scratchCardImage && !showSurvey && (
                 <div className="w-full my-4">
                     <Image
                         src={scratchCardImage.imageUrl}
