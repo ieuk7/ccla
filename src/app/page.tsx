@@ -132,9 +132,6 @@ const PrizeComponent = () => {
 
 
 const ScratchCardReward = () => {
-    const scratchCardImage = PlaceHolderImages.find((img) => img.id === 'scratch-card-fg');
-    if (!scratchCardImage) return null;
-
     return (
       <Card className="w-full max-w-md mx-auto bg-white text-gray-800 p-6 rounded-lg shadow-md">
         <CardContent className="flex flex-col items-center justify-center text-center space-y-4 p-0">
@@ -144,7 +141,9 @@ const ScratchCardReward = () => {
             <ScratchCard
                 width={350}
                 height={351}
-                image={scratchCardImage.imageUrl}
+                finishPercent={60}
+                brushSize={40}
+                image="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
             >
                 <PrizeComponent />
             </ScratchCard>

@@ -6,12 +6,15 @@ type ScratchCardProps = {
   width: number;
   height: number;
   image: string;
+  finishPercent: number;
+  brushSize: number;
   children: React.ReactNode;
 };
 
-export const ScratchCard: React.FC<ScratchCardProps> = ({ width, height, image, children }) => {
+export const ScratchCard: React.FC<ScratchCardProps> = ({ width, height, image, finishPercent, brushSize, children }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isScratching, setIsScratching] = useState(false);
+  const [isFinished, setIsFinished] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -19,13 +22,18 @@ export const ScratchCard: React.FC<ScratchCardProps> = ({ width, height, image, 
     
     const context = canvas.getContext('2d');
     if (!context) return;
-
-    const img = new Image();
-    img.crossOrigin = 'Anonymous';
-    img.src = image;
-    img.onload = () => {
-      context.drawImage(img, 0, 0, width, height);
-    };
+    
+    if (image.startsWith('data:image')) {
+        context.fillStyle = '#16a34a'; // green-600
+        context.fillRect(0, 0, width, height);
+    } else {
+        const img = new Image();
+        img.crossOrigin = 'Anonymous';
+        img.src = image;
+        img.onload = () => {
+          context.drawImage(img, 0, 0, width, height);
+        };
+    }
   }, [image, width, height]);
 
   const getBrushPos = (xRef: number, yRef: number) => {
@@ -38,15 +46,36 @@ export const ScratchCard: React.FC<ScratchCardProps> = ({ width, height, image, 
     };
   };
 
+  const onScratch = () => {
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext('2d', { willReadFrequently: true });
+    if (!context || !canvas) return;
+
+    const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+    const pixels = imageData.data;
+    const pixelCount = pixels.length;
+    let transparentPixelCount = 0;
+
+    for (let i = 0; i < pixelCount; i += 4) {
+      if (pixels[i + 3] === 0) {
+        transparentPixelCount++;
+      }
+    }
+    const percent = (transparentPixelCount / (canvas.width * canvas.height)) * 100;
+    if (percent >= finishPercent) {
+      setIsFinished(true);
+    }
+  }
+
   const draw = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
-    if (!isScratching) return;
+    if (!isScratching || isFinished) return;
 
     const canvas = canvasRef.current;
     const context = canvas?.getContext('2d');
     if (!context) return;
 
     context.globalCompositeOperation = 'destination-out';
-    context.lineWidth = 40;
+    context.lineWidth = brushSize;
     context.lineCap = 'round';
     context.lineJoin = 'round';
 
@@ -73,6 +102,7 @@ export const ScratchCard: React.FC<ScratchCardProps> = ({ width, height, image, 
 
   const handleEnd = () => {
     setIsScratching(false);
+    onScratch();
   };
   
   return (
@@ -80,19 +110,21 @@ export const ScratchCard: React.FC<ScratchCardProps> = ({ width, height, image, 
       <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
         {children}
       </div>
-      <canvas
-        ref={canvasRef}
-        width={width}
-        height={height}
-        style={{ position: 'absolute', top: 0, left: 0, cursor: 'crosshair', touchAction: 'none' }}
-        onMouseDown={handleStart}
-        onMouseMove={draw}
-        onMouseUp={handleEnd}
-        onMouseLeave={handleEnd}
-        onTouchStart={handleStart}
-        onTouchMove={draw}
-        onTouchEnd={handleEnd}
-      />
+      {!isFinished && (
+        <canvas
+            ref={canvasRef}
+            width={width}
+            height={height}
+            style={{ position: 'absolute', top: 0, left: 0, cursor: 'crosshair', touchAction: 'none' }}
+            onMouseDown={handleStart}
+            onMouseMove={draw}
+            onMouseUp={handleEnd}
+            onMouseLeave={handleEnd}
+            onTouchStart={handleStart}
+            onTouchMove={draw}
+            onTouchEnd={handleEnd}
+        />
+      )}
     </div>
   );
 };
