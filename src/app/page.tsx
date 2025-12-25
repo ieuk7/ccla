@@ -22,9 +22,9 @@ export default function Home() {
   
   return (
     <div className="flex flex-col items-center bg-background text-foreground min-h-screen">
-      <header className="w-full max-w-md mx-auto p-4 space-y-4">
+      <header className="w-full max-w-md mx-auto py-4 space-y-4">
         {cocaColaLogo && (
-          <div className="relative h-20 w-full">
+          <div className="relative h-20 w-full px-4">
             <Image
               src={cocaColaLogo.imageUrl}
               alt={cocaColaLogo.description}
@@ -58,7 +58,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-2 px-4">
           <Card className="bg-green-700 border-none">
             <CardContent className="p-3 flex items-center justify-center gap-2">
               <span className="h-3 w-3 bg-green-400 rounded-full animate-pulse"></span>
