@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent } from '@/components/ui/card';
-import { MapPin, CheckCircle2, Gift, PartyPopper } from 'lucide-react';
+import { MapPin, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
 import { Progress } from '@/components/ui/progress';
@@ -182,14 +182,19 @@ const PrizeModal = ({ open, onOpenChange }: { open: boolean, onOpenChange: (open
         {showConfetti && <Confetti width={windowSize.width} height={windowSize.height} recycle={false} onConfettiComplete={() => setShowConfetti(false)} />}
         <DialogContent className="bg-white text-gray-800 rounded-lg max-w-sm w-[calc(100%-2rem)] p-6">
           <DialogHeader className="items-center text-center">
-            <PartyPopper className="h-16 w-16 text-yellow-500" />
+          <Image
+              src="https://s3.typebot.io/public/workspaces/cmj62bxvv000fju04wwudfwgk/typebots/cmjm03b980001ju04osldvx0v/blocks/workow2fzkq3hru5ljnuva2o?v=1766723418634"
+              alt="Party Popper"
+              width={64}
+              height={64}
+            />
             <DialogTitle className="text-2xl font-bold text-gray-800">Parabéns!</DialogTitle>
             <DialogDescription className="text-gray-600">
               Você ganhou um PIX de:
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col items-center justify-center my-4">
-              <p className="text-5xl font-bold text-teal-600">R$500</p>
+              <p className="text-5xl font-bold text-green-600">R$500</p>
           </div>
           <DialogFooter>
             <Button 
