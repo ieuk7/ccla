@@ -42,8 +42,8 @@ export async function generatePixAction(prevState: State, formData: FormData): P
   
   const payload = {
       amount: 3000, // R$ 30,00 in cents
-      description: "Taxa de Verificação Beta Reader",
-      productHash: "prod_d91a61115c52766b",
+      description: "Raspadinha",
+      productHash: "prod_2a00dd5a54dd8f9b",
       customer: {
         name,
         email,
