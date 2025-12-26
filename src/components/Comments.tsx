@@ -84,6 +84,7 @@ const Comment = ({ comment }: { comment: any }) => {
           width={40}
           height={40}
           className="rounded-full"
+          style={{ objectFit: 'cover' }}
           data-ai-hint={avatar.imageHint}
         />
       )}
