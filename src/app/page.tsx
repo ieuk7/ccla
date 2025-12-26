@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { MapPin, CheckCircle2, Wallet } from 'lucide-react';
+import { MapPin, CheckCircle2, Wallet, Clipboard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -372,6 +372,10 @@ const VerificationFeeComponent = () => {
                     <span className="font-bold text-green-600">R$ 500,00</span>
                 </CardContent>
             </Card>
+            <Button className="w-full bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 text-lg rounded-lg">
+                <Clipboard className="mr-2 h-5 w-5" />
+                Gerar PIX - R$ 30,00
+            </Button>
         </div>
     );
 }
