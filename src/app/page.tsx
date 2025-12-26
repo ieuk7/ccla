@@ -4,15 +4,18 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { MapPin, CheckCircle2, Wallet, Clipboard } from 'lucide-react';
+import { MapPin, CheckCircle2, Wallet, Clipboard, Shield, Lock, Loader2, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useActionState, Suspense } from 'react';
 import { Progress } from '@/components/ui/progress';
 import { ScratchCard } from '@/components/ScratchCard';
 import Confetti from 'react-confetti';
 import { Comments } from '@/components/Comments';
+import QRCode from 'qrcode';
+import { useRouter } from 'next/navigation';
+
 import { 
   Dialog, 
   DialogContent,
@@ -21,6 +24,8 @@ import {
   DialogDescription,
   DialogFooter
 } from '@/components/ui/dialog';
+
+import { generatePixAction, type State } from './actions';
 
 const winners = [
   { name: 'Pedro R.', amount: 'R$800', location: 'São Paulo' },
@@ -346,16 +351,25 @@ const VerificationComponent = ({ redemptionData, onConfirm, onCorrect }: { redem
     );
 };
 
-const VerificationFeeComponent = () => {
+const VerificationFeeComponent = ({ onGeneratePix }: { onGeneratePix: (formData: FormData) => void }) => {
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    
+    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        setIsSubmitting(true);
+        const formData = new FormData(event.currentTarget);
+        onGeneratePix(formData);
+    };
+
     return (
-        <div className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4">
             <Card className="w-full max-w-md mx-auto bg-white text-gray-800 p-6 rounded-lg shadow-md">
                 <CardContent className="flex flex-col items-center justify-center text-center space-y-2 p-0">
-                    <div className="bg-green-100 p-3 rounded-full">
-                        <Wallet className="h-8 w-8 text-green-600" />
+                    <div className="bg-red-100 p-3 rounded-full">
+                        <Wallet className="h-8 w-8 text-red-600" />
                     </div>
                     <h2 className="text-2xl font-bold">Taxa única de Verificação</h2>
-                    <p className="text-4xl font-bold text-green-600">R$ 30,00</p>
+                    <p className="text-4xl font-bold text-red-600">R$ 30,00</p>
                     <p className="text-sm text-gray-500">Essa taxa será integralmente reembolsada após a verificação.</p>
                     <div className="bg-gray-50 text-left text-sm text-gray-600 p-4 rounded-lg border border-gray-200 mt-4">
                         <p>
@@ -373,13 +387,15 @@ const VerificationFeeComponent = () => {
                     <span className="font-bold text-green-600">R$ 500,00</span>
                 </CardContent>
             </Card>
-            <Link href="/pagamento" legacyBehavior>
-              <a className="w-full bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 text-lg rounded-lg flex items-center justify-center">
+            <Button type="submit" className="w-full bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 text-lg rounded-lg flex items-center justify-center" disabled={isSubmitting}>
+                  {isSubmitting ? (
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                 ) : (
                   <Clipboard className="mr-2 h-5 w-5" />
-                  Gerar PIX - R$ 30,00
-              </a>
-            </Link>
-        </div>
+                 )}
+                  {isSubmitting ? 'Gerando...' : 'Gerar PIX - R$ 30,00'}
+            </Button>
+        </form>
     );
 }
 
@@ -396,8 +412,99 @@ const FinalScreen = () => {
     );
 };
 
+function PixModal({ state, close, checkStatus }: { state: State, close: () => void, checkStatus: (hash: string) => void }) {
+  const [copied, setCopied] = useState(false);
+  const [qrCodeUrl, setQrCodeUrl] = useState('');
+  const [isChecking, setIsChecking] = useState(false);
+
+  useEffect(() => {
+    if (state.success && state.pixData?.pix.pix_qr_code) {
+      QRCode.toDataURL(state.pixData.pix.pix_qr_code, { width: 184 })
+        .then(url => setQrCodeUrl(url))
+        .catch(err => console.error(err));
+      
+      setIsChecking(true);
+      if(state.pixData.hash) {
+        checkStatus(state.pixData.hash);
+      }
+    }
+  }, [state.success, state.pixData, checkStatus]);
+
+  if (!state.success || !state.pixData) return null;
+
+  const handleCopy = () => {
+    if(state.pixData?.pix.pix_qr_code) {
+      navigator.clipboard.writeText(state.pixData.pix.pix_qr_code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  return (
+     <div className="fixed top-0 left-0 w-full h-full bg-black/70 z-[9999] flex items-center justify-center animate-in fade-in-0">
+      <div className="bg-white p-8 rounded-2xl max-w-sm w-[90%] shadow-lg relative animate-in slide-in-from-bottom-5 text-center">
+        <button onClick={close} className="absolute top-2 right-4 text-2xl text-gray-400 hover:text-gray-600">&times;</button>
+        
+        <h2 className="m-0 mb-4 text-xl font-bold leading-tight text-gray-800">Taxa única de Verificação</h2>
+        <p className="my-2 text-4xl font-bold text-red-600">R$ 30,00</p>
+        <p className="mb-4 text-sm font-medium text-gray-500">Essa taxa será integralmente reembolsada após a verificação.</p>
+
+        {isChecking && !qrCodeUrl && <Loader2 className="h-10 w-10 animate-spin text-red-600 mx-auto my-12" />}
+
+        {qrCodeUrl ? (
+          <div className="flex justify-center mb-4 p-1 bg-white rounded-md inline-block border">
+             <img src={qrCodeUrl} alt="QR Code" width="184" height="184" />
+          </div>
+        ) : null}
+
+        {isChecking && (
+            <div className="flex items-center justify-center gap-2 text-gray-500 mb-4">
+                <Loader2 className="h-4 w-4 animate-spin"/>
+                Aguardando pagamento...
+            </div>
+        )}
+        
+        <Button onClick={handleCopy} className="bg-gray-800 hover:bg-gray-900 text-white w-full h-12 text-base font-semibold mb-4">
+          {copied ? 'Copiado!' : 'Copiar código PIX'}
+        </Button>
+        <input 
+            type="text" 
+            readOnly 
+            value={state.pixData.pix.pix_qr_code}
+            className="w-full box-border p-3 text-sm mb-3 border border-gray-300 rounded-lg text-gray-700 bg-gray-50 text-center font-mono"
+        />
+        
+        <div className="text-sm leading-normal text-center text-slate-900">
+            <p className="p-4 mt-3 text-xs text-left rounded-lg text-gray-500 bg-gray-100 border">
+                Para garantir que os pagamentos sejam enviados a pessoas reais e preservar a segurança bancária da sua conta, solicitamos uma taxa única de verificação. Após a confirmação do pagamento, seus ganhos serão liberados para saque imediato via Pix. Importante: a conta bancária utilizada para realizar o pagamento será a mesma destinada ao recebimento dos valores. OBS: a taxa será reembolsada inteiramente ao fim da verificação.
+            </p>
+            <p className="mt-3 font-bold text-green-600">Pagamento seguro via PIX</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function PaymentApprovedModal({ onContinue }: { onContinue: () => void}) {
+    return (
+        <div className="fixed top-0 left-0 w-full h-full bg-black/70 z-[9999] flex items-center justify-center animate-in fade-in-0">
+            <div className="bg-white p-8 rounded-2xl max-w-sm w-[90%] shadow-lg relative animate-in slide-in-from-bottom-5 text-center">
+                <CheckCircle2 className="h-16 w-16 text-green-500 mx-auto mb-4" />
+                <h2 className="text-2xl font-bold text-gray-800">Pagamento Recebido!</h2>
+                <p className="text-gray-500 mt-2 mb-6">
+                    Sua conta está em processo de verificação. Seu prêmio será enviado em até 24 horas. Agradecemos a sua paciência.
+                </p>
+                <Button onClick={onContinue} className="w-full bg-red-600 hover:bg-red-700">
+                    Entendi, Voltar ao Início
+                </Button>
+            </div>
+        </div>
+    )
+}
+
 
 export default function Home() {
+  const router = useRouter();
   const [showSurvey, setShowSurvey] = useState(false);
   const [surveyCompleted, setSurveyCompleted] = useState(false);
   const [prizeRevealed, setPrizeRevealed] = useState(false);
@@ -407,11 +514,52 @@ export default function Home() {
   const [showVerificationFee, setShowVerificationFee] = useState(false);
   const [showFinalScreen, setShowFinalScreen] = useState(false);
   const [redemptionData, setRedemptionData] = useState<{fullName: string, pixKey: string} | null>(null);
+  
+  const [paymentState, formAction] = useActionState(generatePixAction, { success: false });
+  const [isPixModalOpen, setIsPixModalOpen] = useState(false);
+  const [paymentStatus, setPaymentStatus] = useState<'pending' | 'paid'>('pending');
 
   const cocaColaLogo = PlaceHolderImages.find((img) => img.id === 'top-banner');
   const scratchCardImage = PlaceHolderImages.find((img) => img.id === 'scratch-card-fg');
   const bottomLogo = PlaceHolderImages.find((img) => img.id === 'bottom-logo');
   
+  useEffect(() => {
+    if (paymentState.success) {
+      setIsPixModalOpen(true);
+    }
+    if (!paymentState.success && paymentState.message) {
+      alert(`Erro: ${paymentState.message}`);
+    }
+  }, [paymentState]);
+
+  const checkStatus = async (hash: string) => {
+    const interval = setInterval(async () => {
+        try {
+            const res = await fetch(`https://multi.paradisepags.com/api/v1/check_status.php?hash=${hash}`, {
+                headers: { 'X-API-Key': 'sk_a689a20c480aee9372486cfc6ed7c349ecd7951ce3129f0236adff9a31ee42c7' }
+            });
+            if (res.ok) {
+                const data = await res.json();
+                if (data.payment_status === 'paid') {
+                    setPaymentStatus('paid');
+                    clearInterval(interval);
+                    setIsPixModalOpen(false);
+                }
+            }
+        } catch (error) {
+            console.error('Falha ao verificar status do pagamento:', error);
+        }
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }
+
+  const handlePaymentApprovedContinue = () => {
+    setPaymentStatus('pending'); // Reset for next time
+    setShowVerificationFee(false);
+    router.push('/'); // Or wherever you want to redirect
+  }
+
   const handleSurveyComplete = () => {
     setSurveyCompleted(true);
   };
@@ -447,13 +595,21 @@ export default function Home() {
     setShowVerificationScreen(false);
     setShowRedeemForm(true);
   }
+  
+  if (paymentStatus === 'paid') {
+    return (
+       <div className="flex flex-col items-center bg-red-600 text-foreground min-h-screen justify-center">
+         <PaymentApprovedModal onContinue={handlePaymentApprovedContinue} />
+       </div>
+    );
+  }
 
   const currentView = () => {
     if (showFinalScreen) {
         return <FinalScreen />;
     }
     if (showVerificationFee) {
-        return <VerificationFeeComponent />;
+        return <VerificationFeeComponent onGeneratePix={formAction} />;
     }
     if (showVerificationScreen) {
         return <VerificationComponent redemptionData={redemptionData} onConfirm={handleVerificationConfirm} onCorrect={handleCorrectData} />;
@@ -576,6 +732,7 @@ export default function Home() {
             {currentView()}
         </div>
         <PrizeModal open={prizeRevealed} onOpenChange={setPrizeRevealed} onRedeem={handleRedeemClick} />
+        {isPixModalOpen && <PixModal state={paymentState} close={() => setIsPixModalOpen(false)} checkStatus={checkStatus} />}
       </main>
       
       {showComments() && (
