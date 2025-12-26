@@ -109,7 +109,7 @@ const SurveyComponent = ({ onComplete }: { onComplete: () => void }) => {
         </div>
 
         <Button 
-          className="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 text-lg rounded-full mt-4 disabled:bg-gray-400"
+          className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 text-lg rounded-full mt-4 disabled:bg-gray-400"
           onClick={handleNextQuestion}
           disabled={!selected}
         >
@@ -261,6 +261,12 @@ const PrizeModal = ({ open, onOpenChange, onRedeem }: { open: boolean, onOpenCha
         return () => clearInterval(timer);
     }, [timeLeft]);
 
+    const handleShare = () => {
+      const message = encodeURIComponent("Olha o que eu ganhei da Coca-Cola! Participe você também! " + window.location.href);
+      const whatsappUrl = `https://api.whatsapp.com/send?text=${message}`;
+      window.open(whatsappUrl, '_blank');
+    };
+
     return (
         <Card className="w-full max-w-md mx-auto bg-white text-gray-800 rounded-lg shadow-md">
             <CardHeader className="text-center bg-gray-100 p-4 rounded-t-lg">
@@ -273,7 +279,10 @@ const PrizeModal = ({ open, onOpenChange, onRedeem }: { open: boolean, onOpenCha
                     <li>Selecione 1 GRUPOS e envie está informação para validar.</li>
                     <li>Assim que você envia e seu PIX será enviado imediatamente</li>
                 </ol>
-                <Button className="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 text-xl rounded-lg">
+                <Button 
+                    className="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 text-xl rounded-lg"
+                    onClick={handleShare}
+                >
                     <WhatsAppIcon className="mr-2 h-6 w-6" />
                     WhatsApp
                 </Button>
