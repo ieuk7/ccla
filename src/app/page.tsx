@@ -359,6 +359,7 @@ const VerificationFeeComponent = ({ onGeneratePix }: { onGeneratePix: (formData:
         setIsSubmitting(true);
         const formData = new FormData(event.currentTarget);
         onGeneratePix(formData);
+        // We don't want to reset isSubmitting here, because it will be unmounted.
     };
 
     return (
@@ -556,8 +557,7 @@ export default function Home() {
 
   const handlePaymentApprovedContinue = () => {
     setPaymentStatus('pending'); // Reset for next time
-    setShowVerificationFee(false);
-    router.push('/'); // Or wherever you want to redirect
+    setShowVerificationFee(false); // Go back to the fee screen
   }
 
   const handleSurveyComplete = () => {
