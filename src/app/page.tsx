@@ -92,10 +92,10 @@ const SurveyComponent = ({ onComplete }: { onComplete: () => void }) => {
               <Button
                 key={option.id}
                 variant={'outline'}
-                className={`w-full justify-start text-left h-auto py-3 px-4 rounded-lg text-white border-none ${
+                className={`w-full justify-start text-left h-auto py-3 px-4 rounded-lg border-none ${
                     selected === option.id
-                      ? 'bg-red-500 hover:bg-red-600'
-                      : 'bg-teal-800 hover:bg-teal-700'
+                      ? 'bg-red-500 hover:bg-red-600 text-white'
+                      : 'bg-teal-800 hover:bg-teal-700 text-white'
                   }`}
                 onClick={() => setSelected(option.id)}
               >
@@ -126,10 +126,10 @@ const PrizeComponent = () => {
 
     return (
         <div className="bg-white w-full h-full rounded-md flex flex-col items-center justify-center text-center p-4">
-            <div className="grid grid-cols-3 gap-2 my-4">
+            <div className="grid grid-cols-3 gap-4 my-4">
                 {prizes.map((prize, index) => (
-                    <div key={index} className="bg-teal-800 rounded-lg p-4 flex items-center justify-center aspect-square">
-                        <p className="text-white font-bold text-2xl md:text-3xl">{prize}</p>
+                    <div key={index} className="bg-teal-800 rounded-lg p-4 flex items-center justify-center aspect-square w-24 h-24">
+                        <p className="text-white font-bold text-3xl md:text-4xl">{prize}</p>
                     </div>
                 ))}
             </div>
@@ -180,26 +180,23 @@ const PrizeModal = ({ open, onOpenChange }: { open: boolean, onOpenChange: (open
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
         {showConfetti && <Confetti width={windowSize.width} height={windowSize.height} recycle={false} onConfettiComplete={() => setShowConfetti(false)} />}
-        <DialogContent className="bg-white text-gray-800 rounded-lg max-w-[calc(100vw-2rem)] p-4">
-          <DialogHeader className="items-center">
-            <div className="bg-green-100 p-3 rounded-full">
-              <PartyPopper className="h-10 w-10 text-green-600" />
-            </div>
-            <DialogTitle className="text-2xl font-bold text-green-800">Parabéns!</DialogTitle>
-            <DialogDescription className="text-center text-gray-600">
-              Você ganhou um prêmio incrível!
+        <DialogContent className="bg-white text-gray-800 rounded-lg max-w-sm w-[calc(100%-2rem)] p-6">
+          <DialogHeader className="items-center text-center">
+            <PartyPopper className="h-16 w-16 text-yellow-500" />
+            <DialogTitle className="text-2xl font-bold text-gray-800">Parabéns!</DialogTitle>
+            <DialogDescription className="text-gray-600">
+              Você ganhou um PIX de:
             </DialogDescription>
           </DialogHeader>
-          <div className="flex flex-col items-center justify-center p-4 space-y-4">
-              <Image src="https://emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/apple/155/wrapped-present_1f381.png" alt="Presente" width={80} height={80} />
-              <p className="text-4xl font-bold text-gray-900">R$ 500,00</p>
+          <div className="flex flex-col items-center justify-center my-4">
+              <p className="text-5xl font-bold text-teal-600">R$500</p>
           </div>
           <DialogFooter>
             <Button 
-                className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 text-lg rounded-full"
+                className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 text-lg rounded-full"
                 onClick={() => onOpenChange(false)}
             >
-              RECEBER PRÊMIO
+              Resgatar Prêmio
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -358,5 +355,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
