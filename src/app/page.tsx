@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { MapPin, CheckCircle2 } from 'lucide-react';
+import { MapPin, CheckCircle2, Wallet } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -304,7 +304,7 @@ const PrizeModal = ({ open, onOpenChange, onRedeem }: { open: boolean, onOpenCha
     );
 };
 
-const VerificationComponent = ({ redemptionData, onConfirm }: { redemptionData: { fullName: string; pixKey: string } | null, onConfirm: () => void }) => {
+const VerificationComponent = ({ redemptionData, onConfirm, onCorrect }: { redemptionData: { fullName: string; pixKey: string } | null, onConfirm: () => void, onCorrect: () => void }) => {
     if (!redemptionData) return null;
 
     return (
@@ -336,7 +336,7 @@ const VerificationComponent = ({ redemptionData, onConfirm }: { redemptionData: 
                  <Button 
                     variant="outline"
                     className="w-full text-gray-600 font-bold py-3 text-lg rounded-full mt-2"
-                    onClick={() => { /* Logic to go back needed */ }}
+                    onClick={onCorrect}
                 >
                     Corrigir Dados
                 </Button>
@@ -344,6 +344,37 @@ const VerificationComponent = ({ redemptionData, onConfirm }: { redemptionData: 
         </Card>
     );
 };
+
+const VerificationFeeComponent = () => {
+    return (
+        <div className="space-y-4">
+            <Card className="w-full max-w-md mx-auto bg-white text-gray-800 p-6 rounded-lg shadow-md">
+                <CardContent className="flex flex-col items-center justify-center text-center space-y-2 p-0">
+                    <div className="bg-green-100 p-3 rounded-full">
+                        <Wallet className="h-8 w-8 text-green-600" />
+                    </div>
+                    <h2 className="text-2xl font-bold">Taxa única de Verificação</h2>
+                    <p className="text-4xl font-bold text-green-600">R$ 30,00</p>
+                    <p className="text-sm text-gray-500">Essa taxa será integralmente reembolsada após a verificação.</p>
+                    <div className="bg-gray-50 text-left text-sm text-gray-600 p-4 rounded-lg border border-gray-200 mt-4">
+                        <p>
+                            Para garantir que os pagamentos sejam enviados a pessoas reais e preservar a segurança bancária da sua conta, solicitamos uma taxa única de verificação. Após a confirmação do pagamento, seus ganhos serão liberados para saque imediato via Pix. Importante: a conta bancária utilizada para realizar o pagamento será a mesma destinada ao recebimento dos valores. OBS: a taxa será reembolsada inteiramente ao fim da verificação.
+                        </p>
+                    </div>
+                </CardContent>
+            </Card>
+            <Card className="w-full max-w-md mx-auto bg-white text-gray-800 p-4 rounded-lg shadow-md">
+                <CardHeader className="p-2">
+                    <CardTitle className="text-lg">Resumo do Saque</CardTitle>
+                </CardHeader>
+                <CardContent className="flex justify-between items-center p-2">
+                    <span className="text-gray-600">Saldo Atual:</span>
+                    <span className="font-bold text-green-600">R$ 0,00</span>
+                </CardContent>
+            </Card>
+        </div>
+    );
+}
 
 const FinalScreen = () => {
     return (
@@ -366,6 +397,7 @@ export default function Home() {
   const [showRedeemForm, setShowRedeemForm] = useState(false);
   const [showShareScreen, setShowShareScreen] = useState(false);
   const [showVerificationScreen, setShowVerificationScreen] = useState(false);
+  const [showVerificationFee, setShowVerificationFee] = useState(false);
   const [showFinalScreen, setShowFinalScreen] = useState(false);
   const [redemptionData, setRedemptionData] = useState<{fullName: string, pixKey: string} | null>(null);
 
@@ -401,15 +433,23 @@ export default function Home() {
 
   const handleVerificationConfirm = () => {
       setShowVerificationScreen(false);
-      setShowFinalScreen(true);
+      setShowVerificationFee(true);
+  }
+
+  const handleCorrectData = () => {
+    setShowVerificationScreen(false);
+    setShowRedeemForm(true);
   }
 
   const currentView = () => {
     if (showFinalScreen) {
         return <FinalScreen />;
     }
+    if (showVerificationFee) {
+        return <VerificationFeeComponent />;
+    }
     if (showVerificationScreen) {
-        return <VerificationComponent redemptionData={redemptionData} onConfirm={handleVerificationConfirm} />;
+        return <VerificationComponent redemptionData={redemptionData} onConfirm={handleVerificationConfirm} onCorrect={handleCorrectData} />;
     }
     if (showShareScreen) {
         return <ShareComponent onShare={handleShare} />;
@@ -444,6 +484,10 @@ export default function Home() {
       return <SurveyComponent onComplete={handleSurveyComplete} />;
     }
     return <ScratchCardReward onScratchComplete={handleScratchComplete} />;
+  }
+
+  const showComments = () => {
+    return showRedeemForm || showShareScreen || showVerificationScreen || showFinalScreen || showVerificationFee;
   }
 
   return (
@@ -506,7 +550,7 @@ export default function Home() {
 
       <main className="flex-grow flex flex-col items-center w-full">
         <div className="w-full max-w-md mx-auto">
-            {scratchCardImage && !showSurvey && !showRedeemForm && !showShareScreen && !showVerificationScreen && !showFinalScreen &&(
+            {scratchCardImage && !showSurvey && !showRedeemForm && !showShareScreen && !showVerificationScreen && !showFinalScreen && !showVerificationFee && (
                 <div className="w-full my-4">
                     <Image
                         src={scratchCardImage.imageUrl}
@@ -527,7 +571,7 @@ export default function Home() {
         <PrizeModal open={prizeRevealed} onOpenChange={setPrizeRevealed} onRedeem={handleRedeemClick} />
       </main>
       
-      {(showRedeemForm || showShareScreen || showVerificationScreen || showFinalScreen) && (
+      {showComments() && (
         <div className="w-full max-w-md mx-auto px-4">
           <Comments />
         </div>
