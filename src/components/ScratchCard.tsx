@@ -124,7 +124,7 @@ export const ScratchCard: React.FC<ScratchCardProps> = ({ finishPercent, brushSi
   
   return (
     <div ref={containerRef} style={{ position: 'relative', width: '100%', height: '100%', margin: '0 auto' }}>
-      <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', visibility: isFinished ? 'visible' : 'hidden' }}>
+      <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
         {children}
       </div>
       {!isFinished && (
