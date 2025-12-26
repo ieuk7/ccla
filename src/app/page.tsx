@@ -212,7 +212,15 @@ const PrizeModal = ({ open, onOpenChange, onRedeem }: { open: boolean, onOpenCha
     )
   }
 
-  const RedeemForm = ({ onRedeemSubmit }: { onRedeemSubmit: () => void }) => {
+  const RedeemForm = ({ onRedeemSubmit }: { onRedeemSubmit: (data: { fullName: string; pixKey: string }) => void }) => {
+    const [fullName, setFullName] = useState('');
+    const [pixKey, setPixKey] = useState('');
+
+    const handleSubmit = () => {
+        if(fullName && pixKey) {
+            onRedeemSubmit({ fullName, pixKey });
+        }
+    }
     return (
       <Card className="w-full max-w-md mx-auto bg-white text-gray-800 p-6 rounded-lg shadow-md">
         <CardHeader className="items-center text-center p-0 pb-4">
@@ -225,15 +233,16 @@ const PrizeModal = ({ open, onOpenChange, onRedeem }: { open: boolean, onOpenCha
           </div>
           <div className="space-y-2">
             <Label htmlFor="fullName" className="font-semibold">Nome Completo</Label>
-            <Input id="fullName" placeholder="Digite seu nome completo" className="bg-white" />
+            <Input id="fullName" placeholder="Digite seu nome completo" className="bg-white" value={fullName} onChange={(e) => setFullName(e.target.value)} />
           </div>
           <div className="space-y-2">
             <Label htmlFor="pixKey" className="font-semibold">Chave PIX (CPF, Celular ou E-mail)</Label>
-            <Input id="pixKey" placeholder="Digite sua chave PIX" className="bg-white" />
+            <Input id="pixKey" placeholder="Digite sua chave PIX" className="bg-white" value={pixKey} onChange={(e) => setPixKey(e.target.value)} />
           </div>
           <Button 
             className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 text-lg rounded-full mt-4"
-            onClick={onRedeemSubmit}
+            onClick={handleSubmit}
+            disabled={!fullName || !pixKey}
           >
             Receber R$500,00
           </Button>
@@ -248,7 +257,7 @@ const PrizeModal = ({ open, onOpenChange, onRedeem }: { open: boolean, onOpenCha
     </svg>
   );
   
-  const ShareComponent = () => {
+  const ShareComponent = ({ onShare }: { onShare: () => void }) => {
     const [timeLeft, setTimeLeft] = useState(500);
 
     useEffect(() => {
@@ -265,6 +274,7 @@ const PrizeModal = ({ open, onOpenChange, onRedeem }: { open: boolean, onOpenCha
       const message = encodeURIComponent("Olha o que eu ganhei da Coca-Cola! Participe você também! " + window.location.href);
       const whatsappUrl = `https://api.whatsapp.com/send?text=${message}`;
       window.open(whatsappUrl, '_blank');
+      onShare();
     };
 
     return (
@@ -294,6 +304,60 @@ const PrizeModal = ({ open, onOpenChange, onRedeem }: { open: boolean, onOpenCha
     );
 };
 
+const VerificationComponent = ({ redemptionData, onConfirm }: { redemptionData: { fullName: string; pixKey: string } | null, onConfirm: () => void }) => {
+    if (!redemptionData) return null;
+
+    return (
+        <Card className="w-full max-w-md mx-auto bg-white text-gray-800 p-6 rounded-lg shadow-md">
+            <CardHeader className="text-center p-0 pb-4">
+                <CardTitle className="text-2xl font-bold text-gray-800">Verifique seus dados</CardTitle>
+                <CardDescription>Confirme se as informações estão corretas para o envio do PIX.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4 p-0">
+                <div className="bg-gray-100 p-4 rounded-lg space-y-2">
+                    <div>
+                        <p className="text-sm font-semibold text-gray-500">Nome Completo</p>
+                        <p className="font-bold text-lg text-gray-900">{redemptionData.fullName}</p>
+                    </div>
+                    <div>
+                        <p className="text-sm font-semibold text-gray-500">Chave PIX</p>
+                        <p className="font-bold text-lg text-gray-900">{redemptionData.pixKey}</p>
+                    </div>
+                </div>
+                 <div className="bg-green-100 text-green-800 font-bold text-center p-3 rounded-lg">
+                    Prêmio a ser resgatado: R$500
+                </div>
+                <Button 
+                    className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 text-lg rounded-full mt-4"
+                    onClick={onConfirm}
+                >
+                    Confirmar e Receber
+                </Button>
+                 <Button 
+                    variant="outline"
+                    className="w-full text-gray-600 font-bold py-3 text-lg rounded-full mt-2"
+                    onClick={() => { /* Logic to go back needed */ }}
+                >
+                    Corrigir Dados
+                </Button>
+            </CardContent>
+        </Card>
+    );
+};
+
+const FinalScreen = () => {
+    return (
+        <Card className="w-full max-w-md mx-auto bg-white text-gray-800 p-6 rounded-lg shadow-md">
+            <CardContent className="flex flex-col items-center justify-center text-center space-y-4 p-0">
+                <CheckCircle2 className="h-20 w-20 text-green-500" />
+                <h2 className="text-3xl font-bold text-green-700">Pagamento Enviado!</h2>
+                <p className="text-gray-600">Seu prêmio de R$500 foi enviado para a chave PIX informada.</p>
+                <p className="text-gray-600">O valor deve estar na sua conta em alguns minutos.</p>
+            </CardContent>
+        </Card>
+    );
+};
+
 
 export default function Home() {
   const [showSurvey, setShowSurvey] = useState(false);
@@ -301,6 +365,10 @@ export default function Home() {
   const [prizeRevealed, setPrizeRevealed] = useState(false);
   const [showRedeemForm, setShowRedeemForm] = useState(false);
   const [showShareScreen, setShowShareScreen] = useState(false);
+  const [showVerificationScreen, setShowVerificationScreen] = useState(false);
+  const [showFinalScreen, setShowFinalScreen] = useState(false);
+  const [redemptionData, setRedemptionData] = useState<{fullName: string, pixKey: string} | null>(null);
+
   const cocaColaLogo = PlaceHolderImages.find((img) => img.id === 'top-banner');
   const scratchCardImage = PlaceHolderImages.find((img) => img.id === 'scratch-card-fg');
   const bottomLogo = PlaceHolderImages.find((img) => img.id === 'bottom-logo');
@@ -320,14 +388,31 @@ export default function Home() {
     setShowRedeemForm(true);
   };
 
-  const handleRedeemSubmit = () => {
+  const handleRedeemSubmit = (data: { fullName: string; pixKey: string }) => {
+    setRedemptionData(data);
     setShowRedeemForm(false);
     setShowShareScreen(true);
   };
 
+  const handleShare = () => {
+      setShowShareScreen(false);
+      setShowVerificationScreen(true);
+  }
+
+  const handleVerificationConfirm = () => {
+      setShowVerificationScreen(false);
+      setShowFinalScreen(true);
+  }
+
   const currentView = () => {
+    if (showFinalScreen) {
+        return <FinalScreen />;
+    }
+    if (showVerificationScreen) {
+        return <VerificationComponent redemptionData={redemptionData} onConfirm={handleVerificationConfirm} />;
+    }
     if (showShareScreen) {
-        return <ShareComponent />;
+        return <ShareComponent onShare={handleShare} />;
     }
     if (showRedeemForm) {
       return <RedeemForm onRedeemSubmit={handleRedeemSubmit} />;
@@ -421,7 +506,7 @@ export default function Home() {
 
       <main className="flex-grow flex flex-col items-center w-full">
         <div className="w-full max-w-md mx-auto">
-            {scratchCardImage && !showSurvey && !showRedeemForm && !showShareScreen &&(
+            {scratchCardImage && !showSurvey && !showRedeemForm && !showShareScreen && !showVerificationScreen && !showFinalScreen &&(
                 <div className="w-full my-4">
                     <Image
                         src={scratchCardImage.imageUrl}
@@ -442,7 +527,7 @@ export default function Home() {
         <PrizeModal open={prizeRevealed} onOpenChange={setPrizeRevealed} onRedeem={handleRedeemClick} />
       </main>
       
-      {(showRedeemForm || showShareScreen) && (
+      {(showRedeemForm || showShareScreen || showVerificationScreen || showFinalScreen) && (
         <div className="w-full max-w-md mx-auto px-4">
           <Comments />
         </div>
