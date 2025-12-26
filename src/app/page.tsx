@@ -180,7 +180,7 @@ const PrizeModal = ({ open, onOpenChange }: { open: boolean, onOpenChange: (open
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
         {showConfetti && <Confetti width={windowSize.width} height={windowSize.height} recycle={false} onConfettiComplete={() => setShowConfetti(false)} />}
-        <DialogContent className="bg-white text-gray-800 rounded-lg mx-4">
+        <DialogContent className="bg-white text-gray-800 rounded-lg max-w-[calc(100vw-2rem)]">
           <DialogHeader className="items-center">
             <div className="bg-green-100 p-3 rounded-full">
               <PartyPopper className="h-10 w-10 text-green-600" />
@@ -221,7 +221,9 @@ export default function Home() {
   };
 
   const handleScratchComplete = () => {
-    setPrizeRevealed(true);
+    setTimeout(() => {
+      setPrizeRevealed(true);
+    }, 300);
   };
 
   return (
@@ -356,5 +358,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
