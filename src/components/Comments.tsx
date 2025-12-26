@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from 'next/image';
@@ -19,7 +18,7 @@ const commentsData = [
     id: 'comment-2',
     author: 'Brenda',
     avatarId: 'avatar-brenda',
-    text: 'Alguem fez hoje (26/12) e deu certo?',
+    text: `Alguem fez hoje (${new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}) e deu certo?`,
     time: '2 h',
     likes: 681,
     reply: {
