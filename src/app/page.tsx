@@ -369,7 +369,7 @@ const VerificationFeeComponent = () => {
                 </CardHeader>
                 <CardContent className="flex justify-between items-center p-2">
                     <span className="text-gray-600">Saldo Atual:</span>
-                    <span className="font-bold text-green-600">R$ 0,00</span>
+                    <span className="font-bold text-green-600">R$ 500,00</span>
                 </CardContent>
             </Card>
         </div>
@@ -604,3 +604,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
