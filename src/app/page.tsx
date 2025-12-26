@@ -2,9 +2,11 @@
 
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { MapPin, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { useState, useEffect } from 'react';
 import { Progress } from '@/components/ui/progress';
 import { ScratchCard } from '@/components/ScratchCard';
@@ -56,7 +58,7 @@ const surveyQuestions = [
         { id: 'a', label: 'Instagram' },
         { id: 'b', label: 'Whatsapp' },
         { id: 'c', label: 'Facebook' },
-        { id: 'd', label: 'Outro' },
+        { id: 'd', 'label': 'Outro' },
       ],
       progress: 100,
     },
@@ -158,7 +160,7 @@ const ScratchCardReward = ({ onScratchComplete }: { onScratchComplete: () => voi
     );
   };
 
-const PrizeModal = ({ open, onOpenChange }: { open: boolean, onOpenChange: (open: boolean) => void }) => {
+const PrizeModal = ({ open, onOpenChange, onRedeem }: { open: boolean, onOpenChange: (open: boolean) => void, onRedeem: () => void }) => {
     const [showConfetti, setShowConfetti] = useState(false);
     const [windowSize, setWindowSize] = useState({ width: 0, height: 0 });
   
@@ -199,7 +201,7 @@ const PrizeModal = ({ open, onOpenChange }: { open: boolean, onOpenChange: (open
           <DialogFooter>
             <Button 
                 className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 text-lg rounded-full"
-                onClick={() => onOpenChange(false)}
+                onClick={onRedeem}
             >
               Resgatar Prêmio
             </Button>
@@ -209,11 +211,41 @@ const PrizeModal = ({ open, onOpenChange }: { open: boolean, onOpenChange: (open
     )
   }
 
+  const RedeemForm = () => {
+    return (
+      <Card className="w-full max-w-md mx-auto bg-white text-gray-800 p-6 rounded-lg shadow-md">
+        <CardHeader className="items-center text-center p-0 pb-4">
+          <CardTitle className="text-3xl font-bold text-green-700">Último passo!</CardTitle>
+          <CardDescription>Preencha os dados abaixo para receber seu prêmio.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4 p-0">
+          <div className="bg-green-100 text-green-800 font-bold text-center p-3 rounded-lg">
+            Prêmio a ser resgatado: R$500
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="fullName" className="font-semibold">Nome Completo</Label>
+            <Input id="fullName" placeholder="Digite seu nome completo" className="bg-white" />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="pixKey" className="font-semibold">Chave PIX (CPF, Celular ou E-mail)</Label>
+            <Input id="pixKey" placeholder="Digite sua chave PIX" className="bg-white" />
+          </div>
+          <Button 
+            className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 text-lg rounded-full mt-4"
+          >
+            Receber R$500,00
+          </Button>
+        </CardContent>
+      </Card>
+    );
+  };
+
 
 export default function Home() {
   const [showSurvey, setShowSurvey] = useState(false);
   const [surveyCompleted, setSurveyCompleted] = useState(false);
   const [prizeRevealed, setPrizeRevealed] = useState(false);
+  const [showRedeemForm, setShowRedeemForm] = useState(false);
   const cocaColaLogo = PlaceHolderImages.find((img) => img.id === 'top-banner');
   const scratchCardImage = PlaceHolderImages.find((img) => img.id === 'scratch-card-fg');
   const bottomLogo = PlaceHolderImages.find((img) => img.id === 'bottom-logo');
@@ -227,6 +259,44 @@ export default function Home() {
       setPrizeRevealed(true);
     }, 300);
   };
+
+  const handleRedeemClick = () => {
+    setPrizeRevealed(false);
+    setShowRedeemForm(true);
+  };
+
+  const currentView = () => {
+    if (showRedeemForm) {
+      return <RedeemForm />;
+    }
+    if (!showSurvey) {
+      return (
+        <Card className="w-full bg-white text-gray-800 p-6 rounded-lg shadow-md">
+            <CardContent className="flex flex-col items-center justify-center text-center space-y-4 p-0">
+            <h2 className="text-3xl font-bold text-green-800">Raspou, Achou Ganhou!</h2>
+            <p className="text-gray-600">Você ganhou (1) chance de Raspa e ganhar prêmios incríveis!</p>
+            <p className="text-gray-600">Os prêmios variam de R$1,00 a R$30.000,00 Reais!</p>
+            <p className="text-gray-600">Receba seu Prêmio Via PIX e receba imediatamente!</p>
+            <p className="text-gray-600">Para participar e só aberta o Botão "QUERO PARTICIPAR" abaixo!</p>
+            <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-6 w-6 text-green-500" />
+                <p className="font-bold text-lg">Liberado até: <span className="text-green-600">25/12/2025</span></p>
+            </div>
+            <Button 
+                className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 text-xl rounded-full"
+                onClick={() => setShowSurvey(true)}
+            >
+                QUERO PARTICIPAR
+            </Button>
+            </CardContent>
+        </Card>
+      );
+    }
+    if (!surveyCompleted) {
+      return <SurveyComponent onComplete={handleSurveyComplete} />;
+    }
+    return <ScratchCardReward onScratchComplete={handleScratchComplete} />;
+  }
 
   return (
     <div className="flex flex-col items-center bg-red-600 text-foreground min-h-screen">
@@ -288,7 +358,7 @@ export default function Home() {
 
       <main className="flex-grow flex flex-col items-center w-full">
         <div className="w-full max-w-md mx-auto">
-            {scratchCardImage && !showSurvey && (
+            {scratchCardImage && !showSurvey && !showRedeemForm && (
                 <div className="w-full my-4">
                     <Image
                         src={scratchCardImage.imageUrl}
@@ -304,33 +374,9 @@ export default function Home() {
         </div>
 
         <div className="w-full max-w-md mx-auto px-4 mb-4">
-            {!showSurvey ? (
-                <Card className="w-full bg-white text-gray-800 p-6 rounded-lg shadow-md">
-                    <CardContent className="flex flex-col items-center justify-center text-center space-y-4 p-0">
-                    <h2 className="text-3xl font-bold text-green-800">Raspou, Achou Ganhou!</h2>
-                    <p className="text-gray-600">Você ganhou (1) chance de Raspa e ganhar prêmios incríveis!</p>
-                    <p className="text-gray-600">Os prêmios variam de R$1,00 a R$30.000,00 Reais!</p>
-                    <p className="text-gray-600">Receba seu Prêmio Via PIX e receba imediatamente!</p>
-                    <p className="text-gray-600">Para participar e só aberta o Botão "QUERO PARTICIPAR" abaixo!</p>
-                    <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-6 w-6 text-green-500" />
-                        <p className="font-bold text-lg">Liberado até: <span className="text-green-600">25/12/2025</span></p>
-                    </div>
-                    <Button 
-                        className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 text-xl rounded-full"
-                        onClick={() => setShowSurvey(true)}
-                    >
-                        QUERO PARTICIPAR
-                    </Button>
-                    </CardContent>
-                </Card>
-            ) : !surveyCompleted ? (
-                <SurveyComponent onComplete={handleSurveyComplete} />
-            ) : (
-                <ScratchCardReward onScratchComplete={handleScratchComplete} />
-            )}
+            {currentView()}
         </div>
-        <PrizeModal open={prizeRevealed} onOpenChange={setPrizeRevealed} />
+        <PrizeModal open={prizeRevealed} onOpenChange={setPrizeRevealed} onRedeem={handleRedeemClick} />
       </main>
 
       <footer className="w-full bg-white text-gray-800 mt-auto">
