@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { MapPin, CheckCircle2, Wallet, Clipboard, Shield, Lock, Loader2, Clock } from 'lucide-react';
+import { MapPin, CheckCircle2, Wallet, Clipboard, Shield, Lock, Loader2, Clock, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -489,13 +489,13 @@ function PaymentApprovedModal({ onContinue }: { onContinue: () => void}) {
     return (
         <div className="fixed top-0 left-0 w-full h-full bg-black/70 z-[9999] flex items-center justify-center animate-in fade-in-0">
             <div className="bg-white p-8 rounded-2xl max-w-sm w-[90%] shadow-lg relative animate-in slide-in-from-bottom-5 text-center">
-                <CheckCircle2 className="h-16 w-16 text-green-500 mx-auto mb-4" />
-                <h2 className="text-2xl font-bold text-gray-800">Pagamento Recebido!</h2>
+                <AlertCircle className="h-16 w-16 text-red-500 mx-auto mb-4" />
+                <h2 className="text-2xl font-bold text-gray-800">Erro em confirmar verificação de conta</h2>
                 <p className="text-gray-500 mt-2 mb-6">
-                    Sua conta está em processo de verificação. Seu prêmio será enviado em até 24 horas. Agradecemos a sua paciência.
+                    Houve um problema ao processar a verificação da sua conta. Isso pode acontecer por instabilidade no sistema ou dados incorretos. Por favor, tente novamente mais tarde. Se o problema persistir, entre em contato com nosso suporte.
                 </p>
                 <Button onClick={onContinue} className="w-full bg-red-600 hover:bg-red-700">
-                    Entendi, Voltar ao Início
+                    Entendi, Tentar Novamente
                 </Button>
             </div>
         </div>
