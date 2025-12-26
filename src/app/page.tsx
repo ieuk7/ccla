@@ -67,6 +67,7 @@ const SurveyComponent = ({ onComplete }: { onComplete: () => void }) => {
     const [selected, setSelected] = useState<string | null>(null);
 
     const handleNextQuestion = () => {
+        if (!selected) return;
         if (currentQuestionIndex < surveyQuestions.length - 1) {
             setCurrentQuestionIndex(currentQuestionIndex + 1);
             setSelected(null);
@@ -105,8 +106,9 @@ const SurveyComponent = ({ onComplete }: { onComplete: () => void }) => {
         </div>
 
         <Button 
-          className="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 text-lg rounded-full mt-4"
+          className="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 text-lg rounded-full mt-4 disabled:bg-gray-400"
           onClick={handleNextQuestion}
+          disabled={!selected}
         >
           {currentQuestionIndex < surveyQuestions.length - 1 ? 'Próxima Pergunta' : 'Revelar Prêmio'}
         </Button>
