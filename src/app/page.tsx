@@ -179,7 +179,7 @@ const PrizeModal = ({ open, onOpenChange }: { open: boolean, onOpenChange: (open
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
         {showConfetti && <Confetti width={windowSize.width} height={windowSize.height} recycle={false} onConfettiComplete={() => setShowConfetti(false)} />}
-        <DialogContent className="sm:max-w-[425px] bg-white text-gray-800 rounded-lg">
+        <DialogContent className="sm:max-w-[425px] bg-white text-gray-800 rounded-lg mx-4">
           <DialogHeader className="items-center">
             <div className="bg-green-100 p-3 rounded-full">
               <PartyPopper className="h-10 w-10 text-green-600" />
