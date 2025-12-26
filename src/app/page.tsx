@@ -211,7 +211,7 @@ const PrizeModal = ({ open, onOpenChange, onRedeem }: { open: boolean, onOpenCha
     )
   }
 
-  const RedeemForm = () => {
+  const RedeemForm = ({ onRedeemSubmit }: { onRedeemSubmit: () => void }) => {
     return (
       <Card className="w-full max-w-md mx-auto bg-white text-gray-800 p-6 rounded-lg shadow-md">
         <CardHeader className="items-center text-center p-0 pb-4">
@@ -232,6 +232,7 @@ const PrizeModal = ({ open, onOpenChange, onRedeem }: { open: boolean, onOpenCha
           </div>
           <Button 
             className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 text-lg rounded-full mt-4"
+            onClick={onRedeemSubmit}
           >
             Receber R$500,00
           </Button>
@@ -240,12 +241,56 @@ const PrizeModal = ({ open, onOpenChange, onRedeem }: { open: boolean, onOpenCha
     );
   };
 
+  const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    </svg>
+  );
+  
+  const ShareComponent = () => {
+    const [timeLeft, setTimeLeft] = useState(500);
+
+    useEffect(() => {
+        if (timeLeft === 0) return;
+
+        const timer = setInterval(() => {
+            setTimeLeft((prevTime) => prevTime - 1);
+        }, 1000);
+
+        return () => clearInterval(timer);
+    }, [timeLeft]);
+
+    return (
+        <Card className="w-full max-w-md mx-auto bg-white text-gray-800 rounded-lg shadow-md">
+            <CardHeader className="text-center bg-gray-100 p-4 rounded-t-lg">
+                <p className="text-red-600 font-bold">Para liberar seu PIX, complete a etapa abaixo, obrigatório para todos os participantes</p>
+                <p className="text-xl font-bold text-black mt-2">Valor a Receber R$500,00</p>
+            </CardHeader>
+            <CardContent className="p-6 space-y-4">
+                <ol className="list-decimal list-inside space-y-2 text-gray-700">
+                    <li>Compartilhe com 1 GRUPO (clique no ícone 'WhatsApp' abaixo)</li>
+                    <li>Selecione 1 GRUPOS e envie está informação para validar.</li>
+                    <li>Assim que você envia e seu PIX será enviado imediatamente</li>
+                </ol>
+                <Button className="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 text-xl rounded-lg">
+                    <WhatsAppIcon className="mr-2 h-6 w-6" />
+                    WhatsApp
+                </Button>
+            </CardContent>
+            <div className="bg-gray-100 text-center p-3 rounded-b-lg">
+                <p className="text-sm text-gray-600">Seu Saldo estará ativo <span className="font-bold">{timeLeft}</span> segundos.</p>
+            </div>
+        </Card>
+    );
+};
+
 
 export default function Home() {
   const [showSurvey, setShowSurvey] = useState(false);
   const [surveyCompleted, setSurveyCompleted] = useState(false);
   const [prizeRevealed, setPrizeRevealed] = useState(false);
   const [showRedeemForm, setShowRedeemForm] = useState(false);
+  const [showShareScreen, setShowShareScreen] = useState(false);
   const cocaColaLogo = PlaceHolderImages.find((img) => img.id === 'top-banner');
   const scratchCardImage = PlaceHolderImages.find((img) => img.id === 'scratch-card-fg');
   const bottomLogo = PlaceHolderImages.find((img) => img.id === 'bottom-logo');
@@ -265,9 +310,17 @@ export default function Home() {
     setShowRedeemForm(true);
   };
 
+  const handleRedeemSubmit = () => {
+    setShowRedeemForm(false);
+    setShowShareScreen(true);
+  };
+
   const currentView = () => {
+    if (showShareScreen) {
+        return <ShareComponent />;
+    }
     if (showRedeemForm) {
-      return <RedeemForm />;
+      return <RedeemForm onRedeemSubmit={handleRedeemSubmit} />;
     }
     if (!showSurvey) {
       return (
@@ -358,7 +411,7 @@ export default function Home() {
 
       <main className="flex-grow flex flex-col items-center w-full">
         <div className="w-full max-w-md mx-auto">
-            {scratchCardImage && !showSurvey && !showRedeemForm && (
+            {scratchCardImage && !showSurvey && !showRedeemForm && !showShareScreen &&(
                 <div className="w-full my-4">
                     <Image
                         src={scratchCardImage.imageUrl}
