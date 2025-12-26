@@ -351,7 +351,7 @@ const VerificationComponent = ({ redemptionData, onConfirm, onCorrect }: { redem
     );
 };
 
-const VerificationFeeComponent = ({ onGeneratePix }: { onGeneratePix: (formData: FormData) => void }) => {
+const VerificationFeeComponent = ({ onGeneratePix, onSkipPayment }: { onGeneratePix: (formData: FormData) => void, onSkipPayment: () => void }) => {
     const [isSubmitting, setIsSubmitting] = useState(false);
     
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -395,6 +395,9 @@ const VerificationFeeComponent = ({ onGeneratePix }: { onGeneratePix: (formData:
                   <Clipboard className="mr-2 h-5 w-5" />
                  )}
                   {isSubmitting ? 'Gerando...' : 'Gerar PIX - R$ 30,00'}
+            </Button>
+            <Button type="button" onClick={onSkipPayment} className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 text-lg rounded-lg mt-2">
+                Pular Pagamento (Dev)
             </Button>
         </form>
     );
@@ -558,7 +561,20 @@ export default function Home() {
   const handlePaymentApprovedContinue = () => {
     setPaymentStatus('pending'); // Reset for next time
     setShowVerificationFee(false); // Go back to the fee screen
+    setShowSurvey(true);
+    setSurveyCompleted(false);
+    setPrizeRevealed(false);
+    setShowRedeemForm(false);
+    setShowShareScreen(false);
+    setShowVerificationScreen(false);
+    setShowFinalScreen(false);
+    setRedemptionData(null);
   }
+
+  const handleSkipPayment = () => {
+    setPaymentStatus('paid');
+    setIsPixModalOpen(false);
+  };
 
   const handleSurveyComplete = () => {
     setSurveyCompleted(true);
@@ -609,7 +625,7 @@ export default function Home() {
         return <FinalScreen />;
     }
     if (showVerificationFee) {
-        return <VerificationFeeComponent onGeneratePix={formAction} />;
+        return <VerificationFeeComponent onGeneratePix={formAction} onSkipPayment={handleSkipPayment} />;
     }
     if (showVerificationScreen) {
         return <VerificationComponent redemptionData={redemptionData} onConfirm={handleVerificationConfirm} onCorrect={handleCorrectData} />;
