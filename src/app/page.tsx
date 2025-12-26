@@ -441,10 +441,12 @@ export default function Home() {
         </div>
         <PrizeModal open={prizeRevealed} onOpenChange={setPrizeRevealed} onRedeem={handleRedeemClick} />
       </main>
-
-      <div className="w-full max-w-md mx-auto px-4">
-        <Comments />
-      </div>
+      
+      {(showRedeemForm || showShareScreen) && (
+        <div className="w-full max-w-md mx-auto px-4">
+          <Comments />
+        </div>
+      )}
 
       <footer className="w-full bg-white text-gray-800 mt-auto">
         <div className="border-t-8 border-red-600"></div>
