@@ -191,7 +191,7 @@ const PrizeModal = ({ open, onOpenChange }: { open: boolean, onOpenChange: (open
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col items-center justify-center p-4 space-y-4">
-              <Gift className="h-20 w-20 text-red-500" />
+              <Image src="https://emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/apple/155/wrapped-present_1f381.png" alt="Presente" width={80} height={80} />
               <p className="text-4xl font-bold text-gray-900">R$ 500,00</p>
           </div>
           <DialogFooter>
@@ -358,3 +358,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
