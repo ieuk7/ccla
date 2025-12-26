@@ -77,15 +77,15 @@ const Comment = ({ comment }: { comment: any }) => {
   return (
     <div className="flex items-start gap-2">
       {avatar && (
-        <Image
-          src={avatar.imageUrl}
-          alt={avatar.description}
-          width={40}
-          height={40}
-          className="rounded-full"
-          style={{ objectFit: 'cover' }}
-          data-ai-hint={avatar.imageHint}
-        />
+        <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full">
+            <Image
+              src={avatar.imageUrl}
+              alt={avatar.description}
+              fill
+              className="object-cover"
+              data-ai-hint={avatar.imageHint}
+            />
+        </div>
       )}
       <div className="flex-1">
         <div className="bg-gray-100 rounded-lg p-3">
