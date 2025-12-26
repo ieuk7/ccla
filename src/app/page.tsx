@@ -396,9 +396,6 @@ const VerificationFeeComponent = ({ onGeneratePix, onSkipPayment }: { onGenerate
                  )}
                   {isSubmitting ? 'Gerando...' : 'Gerar PIX - R$ 30,00'}
             </Button>
-            <Button type="button" onClick={onSkipPayment} className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 text-lg rounded-lg mt-2">
-                Pular Pagamento (Dev)
-            </Button>
         </form>
     );
 }
