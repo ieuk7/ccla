@@ -5,12 +5,11 @@ import React, { useRef, useEffect, useState, useLayoutEffect } from 'react';
 type ScratchCardProps = {
   finishPercent: number;
   brushSize: number;
-  image: string;
   children: React.ReactNode;
   onComplete?: () => void;
 };
 
-export const ScratchCard: React.FC<ScratchCardProps> = ({ finishPercent, brushSize, image, children, onComplete }) => {
+export const ScratchCard: React.FC<ScratchCardProps> = ({ finishPercent, brushSize, children, onComplete }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isScratching, setIsScratching] = useState(false);
@@ -39,18 +38,10 @@ export const ScratchCard: React.FC<ScratchCardProps> = ({ finishPercent, brushSi
     canvas.width = dimensions.width;
     canvas.height = dimensions.height;
 
-    if (image.startsWith('data:image')) {
-        context.fillStyle = '#16a34a'; // green-600
-        context.fillRect(0, 0, dimensions.width, dimensions.height);
-    } else {
-        const img = new Image();
-        img.crossOrigin = 'Anonymous';
-        img.src = image;
-        img.onload = () => {
-          context.drawImage(img, 0, 0, dimensions.width, dimensions.height);
-        };
-    }
-  }, [image, dimensions, isFinished]);
+    context.fillStyle = '#16a34a'; // green-600
+    context.fillRect(0, 0, dimensions.width, dimensions.height);
+
+  }, [dimensions, isFinished]);
 
   const getBrushPos = (xRef: number, yRef: number) => {
     const canvas = canvasRef.current;
@@ -127,19 +118,17 @@ export const ScratchCard: React.FC<ScratchCardProps> = ({ finishPercent, brushSi
       <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
         {children}
       </div>
-      {!isFinished && (
-        <canvas
-            ref={canvasRef}
-            style={{ position: 'absolute', top: 0, left: 0, cursor: 'crosshair', touchAction: 'none' }}
-            onMouseDown={handleStart}
-            onMouseMove={draw}
-            onMouseUp={handleEnd}
-            onMouseLeave={handleEnd}
-            onTouchStart={handleStart}
-            onTouchMove={draw}
-            onTouchEnd={handleEnd}
-        />
-      )}
+      <canvas
+          ref={canvasRef}
+          style={{ position: 'absolute', top: 0, left: 0, cursor: 'crosshair', touchAction: 'none', display: isFinished ? 'none' : 'block' }}
+          onMouseDown={handleStart}
+          onMouseMove={draw}
+          onMouseUp={handleEnd}
+          onMouseLeave={handleEnd}
+          onTouchStart={handleStart}
+          onTouchMove={draw}
+          onTouchEnd={handleEnd}
+      />
     </div>
   );
 };

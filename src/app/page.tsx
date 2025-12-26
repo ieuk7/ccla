@@ -128,8 +128,8 @@ const PrizeComponent = () => {
         <div className="bg-white w-full h-full rounded-md flex flex-col items-center justify-center text-center p-4">
             <div className="grid grid-cols-3 gap-2 my-4">
                 {prizes.map((prize, index) => (
-                    <div key={index} className="bg-teal-800 rounded-lg p-2 flex items-center justify-center aspect-square">
-                        <p className="text-white font-bold text-lg md:text-xl">{prize}</p>
+                    <div key={index} className="bg-teal-800 rounded-lg p-4 flex items-center justify-center aspect-square">
+                        <p className="text-white font-bold text-2xl md:text-3xl">{prize}</p>
                     </div>
                 ))}
             </div>
@@ -149,7 +149,6 @@ const ScratchCardReward = ({ onScratchComplete }: { onScratchComplete: () => voi
                 finishPercent={60}
                 brushSize={40}
                 onComplete={onScratchComplete}
-                image="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
             >
                 <PrizeComponent />
             </ScratchCard>
