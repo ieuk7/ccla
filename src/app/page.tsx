@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { MapPin, CheckCircle2, Wallet, Clipboard } from 'lucide-react';
@@ -48,7 +49,7 @@ const surveyQuestions = [
         { id: 'a', label: '14-18' },
         { id: 'b', label: '19-40' },
         { id: 'c', label: '40-50' },
-        { id: 'd', label: '+51' },
+        { id: 'd', 'label': '+51' },
       ],
       progress: 66,
     },
@@ -372,10 +373,12 @@ const VerificationFeeComponent = () => {
                     <span className="font-bold text-green-600">R$ 500,00</span>
                 </CardContent>
             </Card>
-            <Button className="w-full bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 text-lg rounded-lg">
-                <Clipboard className="mr-2 h-5 w-5" />
-                Gerar PIX - R$ 30,00
-            </Button>
+            <Link href="/pagamento" legacyBehavior>
+              <a className="w-full bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 text-lg rounded-lg flex items-center justify-center">
+                  <Clipboard className="mr-2 h-5 w-5" />
+                  Gerar PIX - R$ 30,00
+              </a>
+            </Link>
         </div>
     );
 }
@@ -608,5 +611,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
