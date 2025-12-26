@@ -560,15 +560,8 @@ export default function Home() {
 
   const handlePaymentApprovedContinue = () => {
     setPaymentStatus('pending'); // Reset for next time
-    setShowVerificationFee(false); // Go back to the fee screen
-    setShowSurvey(true);
-    setSurveyCompleted(false);
-    setPrizeRevealed(false);
-    setShowRedeemForm(false);
-    setShowShareScreen(false);
-    setShowVerificationScreen(false);
-    setShowFinalScreen(false);
-    setRedemptionData(null);
+    setShowVerificationFee(true); // Go back to the fee screen to generate PIX again
+    // We don't want to reset the whole flow
   }
 
   const handleSkipPayment = () => {
